@@ -1,0 +1,19 @@
+# Builds Zephyr / west
+build/
+build-*/
+twister-out*/
+.west/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Éditeurs / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+# Secrets
+*.pem
+*.key
+.env
