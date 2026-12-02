@@ -4,6 +4,13 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 
 *Projet intégrateur – GEN1483 Systèmes en temps réel, UQO – Automne 2026*
 
+## Équipe
+
+| Membre | Contributions principales |
+|--------|---------------------------|
+| **Léa Durrice Tahoc Wokam** ([@AnonymousCandela](https://github.com/AnonymousCandela)) | Domaine temps réel STM32U585 / Zephyr, modèle de tâches et ordonnançabilité, IPC, stratégie de mesure ET-03, automate temporisé et requêtes, plan d’essais, traçabilité |
+| **Armel Tigue Fopa** | Architecture MCU–Linux et broches, plan CAN, supervision Linux, correction du réarmement, interface de commande du ventilateur, scénarios de faute, procédure de démonstration |
+
 > **Statut : en cours.** Jalons 1 à 4 remis ; démonstration finale le 8 décembre 2026. Le volet CAN physique attend le matériel du laboratoire.
 
 ## Résultats à ce jour
