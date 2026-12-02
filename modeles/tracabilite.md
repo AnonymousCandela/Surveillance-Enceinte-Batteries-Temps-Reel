@@ -1,0 +1,24 @@
+# Matrice de traçabilité (Annexe C)
+
+« Mesuré » = essai sur la carte avec fichiers bruts. « Non démontré » = preuve encore manquante (pas un défaut).
+
+| Exigence | Modèle | Implantation | Essai | Preuve | Résultat (J4) |
+|----------|--------|--------------|-------|--------|---------------|
+| EF-01 acquisition A0 / porte D2 | Machine à états : entrées de CONTROLE | `acquisition.c` ; `materiel.c` `porte_fermee()` | S1 | Journal, 50 lectures, 20 ouvertures | Non démontré (porte simulée) |
+| EF-02 validation (plage, saut) | Ctl : Suspect / SAUT | `acquisition.c` `lire_et_valider()` | S4 | `SAUT`, `FAUTE,5` au journal | Mesuré partiel (J3) |
+| EF-03 commande 0 / 50 / 100 % | Actions des modes | `controle.c` `commande_mode()` ; `fan_appliquer()` | S1 | Journal + D6 à l'oscilloscope | Mesuré : 0 %, 50 % (PWM 50 Hz), 100 % |
+| EF-04 modes et transitions | T1–T11, priorité des gardes | `controle.c` `un_cycle()` | S1, S4, S6 | Codes `MODE` | 9 / 11 observées (T10–T11 prévues) |
+| EF-05 journal | — | `journal.c` | S1–S6 | `console_*.txt` | Mesuré |
+| EF-06 / ET-05 CAN 0x180 / 0x200 | — | `can_app.c` `t_can_tx()` | S1, S5 | Trace du second nœud (N = 50) | Non démontré (matériel CAN) |
+| EF-07 / ES-05 / ES-06 commandes | T10, T11 ; règle de rejet | `can_app.c` `t_can_rx()`, codes 1 à 6 | S5 | `COMMANDE_OK` / `REJETEE` | Boucle interne seulement |
+| EF-08 / ES-03 sans Linux ni CAN | Obs. ET-03 sans CAN | Aucune dépendance (`securite.c`) | S5 | ET-03 avec Linux et CAN arrêtés | Non démontré |
+| ET-01 / ET-04 période 50 ms | Acq : y == 50 | `acquisition.c` (réveil absolu) | S1, S2 | Marqueur à l'oscilloscope, N = 50 | Non démontré |
+| ET-02 / ET-06 échéances | RTA | `mesures.c` ; `ECHEANCE_MANQUEE` | S1, S2 | dump CFG-0 / CFG-1 | Mesuré (J3) : 0 dépassement |
+| **ET-03 latence ≤ 200 ms** | `et03_latence.xml` Q1–Q4 | `acquisition.c` ; `controle.c` ; `securite.c` | S1, S2, S5 | CSV oscilloscope + `LATENCE_US` | **Mesuré CFG-0 : 54,3 à 100,2 ms, 0 dépassement** |
+| ES-01 capteur absent / hors plage | T6 | `controle.c` `n_invalide` | S4 | `FAUTE,5` + `MODE,516` ≤ 100 ms | Mesuré (J3, 64 cas) |
+| ES-02 réaction graduée | T6 / T8 | `controle.c` | S4, S6 | Journal | Mesuré partiel (J3) |
+| ES-04 watchdog | T8 (cause 3) | `watchdog.c` (150 ms, IWDG 500 ms) | S6 | `FAUTE,3` ; `CAUSE_RESET` | Non démontré |
+| ES-07 priorité de 0x080 | — | `can_app.c` | S5 | Latence 0x080 sous trafic | Non démontré |
+| ES-08 redémarrage | T1 → T2 | `main.c` | S1 | 5 redémarrages | Mesuré (J3 : 13 démarrages) |
+| **ES-09 réarmement sûr** | `rearmement.xml` R1–R7 | `controle.c` (`relache_vu`, `bouton_arme`) | S6-b | `console_S6b_final.txt` | **Mesuré : 17 réarmements, 0 arrêt parasite** |
+| IPC / inversion de priorité | — | `etat.c` (`k_mutex`) | S3 | dump S3 + oscilloscope | Mesuré (J3) : 15,96 ms → 0,019 ms |
