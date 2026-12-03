@@ -1,0 +1,69 @@
+/*
+ * app.overlay - Arduino UNO Q (STM32U585), Zephyr v4.3
+ * Affectation des broches du projet.
+ * Verifie avec la description officielle de la carte (boards/arduino/uno_q) :
+ *   A0 = PA4 = ADC1 canal 9, A1 = PA5 = ADC1 canal 10, D6 = PB1 = TIM3_CH4,
+ *   D4 = PA12 = FDCAN1_TX, D5 = PA11 = FDCAN1_RX. D0/D1 = console (USART1) : ne pas utiliser.
+ */
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/ {
+	chosen {
+		zephyr,canbus = &fdcan1;
+	};
+
+	zephyr,user {
+		/* index 0 = A0 capteur TMP36 (MES), index 1 = A1 source simulee (SIM) */
+		io-channels = <&adc1 9>, <&adc1 10>;
+
+		/* D6 : ventilateur, PWM lent a 50 Hz (periode 20 ms). A 25 kHz, l'electronique
+		 * interne du ventilateur lissait les coupures et il restait a 100 %. */
+		pwms = <&pwm3 4 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+
+		/* D2 porte et D3 bouton : contact vers la masse, pull-up interne */
+		porte-gpios = <&arduino_header ARDUINO_HEADER_R3_D2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		bouton-gpios = <&arduino_header ARDUINO_HEADER_R3_D3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+
+		/* D7 : tachymetre (pull-up externe 10 kOhm vers 3,3 V) */
+		tach-gpios = <&arduino_header ARDUINO_HEADER_R3_D7 GPIO_ACTIVE_HIGH>;
+
+		/* D8 verte, D9 jaune, D10 rouge, D11 bleue (isolement) */
+		del-gpios = <&arduino_header ARDUINO_HEADER_R3_D8 GPIO_ACTIVE_HIGH>,
+			    <&arduino_header ARDUINO_HEADER_R3_D9 GPIO_ACTIVE_HIGH>,
+			    <&arduino_header ARDUINO_HEADER_R3_D10 GPIO_ACTIVE_HIGH>,
+			    <&arduino_header ARDUINO_HEADER_R3_D11 GPIO_ACTIVE_HIGH>;
+
+		/* Marqueurs de mesure : D12, D13 (ET-03), A2, A3 (S3) */
+		mesure-gpios = <&arduino_header ARDUINO_HEADER_R3_D12 GPIO_ACTIVE_HIGH>,
+			       <&arduino_header ARDUINO_HEADER_R3_D13 GPIO_ACTIVE_HIGH>,
+			       <&arduino_header ARDUINO_HEADER_R3_A2 GPIO_ACTIVE_HIGH>,
+			       <&arduino_header ARDUINO_HEADER_R3_A3 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+/* La carte active un DAC sur PA4/PA5 (= A0/A1) : on le coupe pour ne pas perturber le capteur */
+&dac1 {
+	status = "disabled";
+};
+
+/* TIM3 canal 4 sur PB1 (D6) */
+&timers3 {
+	status = "okay";
+	/* TIM3 est 16 bits : prescaler 159 -> compteur a 1 MHz, 20 ms = 20 000 coups */
+	st,prescaler = <159>;
+
+	pwm3: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim3_ch4_pb1>;
+		pinctrl-names = "default";
+	};
+};
+
+/* FDCAN1 sur D4/D5, 500 kbit/s, horloge par defaut (comme l'overlay du TP5 et le noeud B) */
+&fdcan1 {
+	pinctrl-0 = <&fdcan1_rx_pa11 &fdcan1_tx_pa12>;
+	pinctrl-names = "default";
+	bitrate = <500000>;
+	status = "okay";
+};

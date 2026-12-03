@@ -45,15 +45,13 @@ Les 11 transitions sont repérées T1 à T11 dans les commentaires de `controle.
 
 | Vérification | Ancienne logique | Logique corrigée | Source |
 |--------------|------------------|------------------|--------|
-| Réarmements par l'appui d'arrêt lui-même (2 880 séquences) | 1 440 | 0 | Script `verif_exhaustive.py` (modèle) |
-| Arrêts causés par le rebond après réarmement (30 durées d'appui) | 30 / 30 | 0 | Script (modèle) |
 | Réarmements sur la carte | défaut observé | **17 réarmements, 0 arrêt parasite** | Mesuré (S6-b) |
 | Bouton maintenu après l'arrêt | réarmement possible | aucun réarmement pendant le maintien | Mesuré |
 | Bouton gardé 5,85 s après réarmement | arrêt relancé | aucun arrêt ; `BOUTON_ARME,1` seulement après relâchement | Mesuré |
 
 ## Automates temporisés (UPPAAL)
 
-Deux modèles réduits, dans `modeles/jalon4/` :
+Deux modèles réduits, dans [`modeles/jalon4/`](jalon4) (fichiers `.xml` et requêtes `.q`, figures `.png`) :
 
 - `et03_latence.xml` : 4 automates synchronisés pour la contrainte ET-03
 - `rearmement.xml` : logique du bouton et du réarmement
@@ -88,5 +86,3 @@ Abstractions déclarées : échelon de température instantané, traitement majo
 | R7 | `A[] not deadlock` | Absence de blocage | satisfaite | aucun blocage |
 
 Les requêtes décrivent ce que le système doit garantir ; la dernière colonne les confirme pour les cas testés, sans les prouver pour tous les cas.
-
-Complément : `verif_exhaustive.py` recalcule la latence sur 20 000 cas (5 000 instants d'arrivée × 2 rampes × 2 durées de traitement). Pire cas calculé : 100,1 ms, cohérent avec la mesure (100,2 ms).

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+	<declaration>// GEN1483 - Variante 1 - Jalon 4 : automate temporise final de l'exigence ET-03
+// Unite de temps : 1 ms.
+// Propriete : latence entre le franchissement de 55 C (stimulus) et la commande du ventilateur a 100 % &lt;= 200 ms.
+const int T_ACQ = 50;   // periode de T_ACQUISITION (ET-01, mesuree : 50 ms)
+const int C_TRT = 1;    // borne du traitement acquisition + controle + securite (R mesure : 0,078 ms, arrondi a 1 ms)
+const int BORNE = 200;  // exigence ET-03
+bool chaud = false;     // temperature reelle >= 55 C (vrai apres le stimulus)
+chan stimulus;          // franchissement physique de 55 C (inverseur sur 68 C)
+chan mesure_haute;      // une mesure >= 55 C (qualite SAUT ou VALIDE)
+chan mesure_basse;      // une mesure &lt; 55 C
+chan ventil100;         // T_SECURITE applique 100 % sur D6
+</declaration>
+	<template>
+		<name x="5" y="5">Environnement</name>
+		<declaration>// Le stimulus peut arriver a n'importe quel instant, une seule fois par essai.</declaration>
+		<location id="id0" x="-136" y="0">
+			<name x="-170" y="-34">Froid</name>
+		</location>
+		<location id="id1" x="102" y="0">
+			<name x="92" y="-34">Chaud</name>
+		</location>
+		<init ref="id0"/>
+		<transition>
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="-68" y="-25">stimulus!</label>
+			<label kind="assignment" x="-68" y="0">chaud = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>Acquisition</name>
+		<declaration>clock y;   // temps depuis la derniere mesure</declaration>
+		<location id="id2" x="0" y="0">
+			<name x="-34" y="-42">Attente</name>
+			<label kind="invariant" x="-34" y="17">y &lt;= T_ACQ</label>
+		</location>
+		<init ref="id2"/>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="guard" x="68" y="-76">y == T_ACQ &amp;&amp; chaud</label>
+			<label kind="synchronisation" x="68" y="-59">mesure_haute!</label>
+			<label kind="assignment" x="68" y="-42">y = 0</label>
+			<nail x="68" y="-34"/>
+			<nail x="68" y="34"/>
+		</transition>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="guard" x="-238" y="-76">y == T_ACQ &amp;&amp; !chaud</label>
+			<label kind="synchronisation" x="-238" y="-59">mesure_basse!</label>
+			<label kind="assignment" x="-238" y="-42">y = 0</label>
+			<nail x="-68" y="-34"/>
+			<nail x="-68" y="34"/>
+		</transition>
+	</template>
+	<template>
+		<name>Controle</name>
+		<declaration>clock z;   // duree du traitement apres la mesure de confirmation
+// Un saut (30 -&gt; 68 C) est d'abord marque SAUT puis confirme a la mesure suivante :
+// dans les deux cas, il faut 2 mesures &gt;= 55 C consecutives (N_CONFIRM = 2).</declaration>
+		<location id="id3" x="-272" y="0">
+			<name x="-306" y="-42">Surveille</name>
+		</location>
+		<location id="id4" x="-68" y="0">
+			<name x="-93" y="-42">Suspect</name>
+		</location>
+		<location id="id5" x="136" y="0">
+			<name x="110" y="-42">Traitement</name>
+			<label kind="invariant" x="110" y="17">z &lt;= C_TRT</label>
+		</location>
+		<location id="id6" x="340" y="0">
+			<name x="314" y="-42">EtatSur</name>
+		</location>
+		<init ref="id3"/>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-340" y="-110">mesure_basse?</label>
+			<nail x="-306" y="-76"/>
+			<nail x="-238" y="-76"/>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="-221" y="-25">mesure_haute?</label>
+		</transition>
+		<transition>
+			<source ref="id4"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-221" y="42">mesure_basse?</label>
+			<nail x="-170" y="51"/>
+		</transition>
+		<transition>
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="-25" y="-25">mesure_haute?</label>
+			<label kind="assignment" x="-25" y="0">z = 0</label>
+		</transition>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="178" y="-25">ventil100!</label>
+		</transition>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="102" y="68">mesure_haute?</label>
+			<nail x="102" y="59"/>
+			<nail x="170" y="59"/>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="306" y="-110">mesure_haute?</label>
+			<nail x="306" y="-76"/>
+			<nail x="374" y="-76"/>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="306" y="76">mesure_basse?</label>
+			<nail x="306" y="59"/>
+			<nail x="374" y="59"/>
+		</transition>
+	</template>
+	<template>
+		<name>Observateur</name>
+		<declaration>clock x;   // latence mesuree depuis le stimulus (t0)</declaration>
+		<location id="id7" x="-204" y="0">
+			<name x="-229" y="-42">Normal</name>
+		</location>
+		<location id="id8" x="0" y="0">
+			<name x="-25" y="-42">Danger</name>
+		</location>
+		<location id="id9" x="204" y="0">
+			<name x="178" y="-42">Protege</name>
+		</location>
+		<location id="id10" x="0" y="136">
+			<name x="-25" y="153">Erreur</name>
+		</location>
+		<init ref="id7"/>
+		<transition>
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-170" y="-25">stimulus?</label>
+			<label kind="assignment" x="-170" y="0">x = 0</label>
+		</transition>
+		<transition>
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="51" y="-25">ventil100?</label>
+		</transition>
+		<transition>
+			<source ref="id8"/>
+			<target ref="id10"/>
+			<label kind="guard" x="8" y="59">x &gt; BORNE</label>
+		</transition>
+	</template>
+	<system>// Instanciation : un essai ET-03 (un stimulus)
+Env = Environnement();
+Acq = Acquisition();
+Ctl = Controle();
+Obs = Observateur();
+system Env, Acq, Ctl, Obs;
+</system>
+	<queries>
+		<query>
+			<formula>A[] not Obs.Erreur</formula>
+			<comment>Q1 - Surete temporelle ET-03 : la borne de 200 ms n'est jamais depassee.</comment>
+		</query>
+		<query>
+			<formula>A[] (Obs.Danger imply Obs.x &lt;= BORNE)</formula>
+			<comment>Q2 - Meme propriete exprimee sur l'horloge de l'observateur.</comment>
+		</query>
+		<query>
+			<formula>Obs.Danger --&gt; Obs.Protege</formula>
+			<comment>Q3 - Vivacite : apres le stimulus, le ventilateur passe toujours a 100 %.</comment>
+		</query>
+		<query>
+			<formula>sup{Obs.Danger}: Obs.x</formula>
+			<comment>Q4 - Pire latence du modele (attendu : 101 ms = 50 + 50 + C_TRT).</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; Obs.Protege</formula>
+			<comment>Q5 - Atteignabilite : la mise en securite est possible (modele non vide).</comment>
+		</query>
+		<query>
+			<formula>A[] not deadlock</formula>
+			<comment>Q6 - Aucun blocage du modele.</comment>
+		</query>
+		<query>
+			<formula>A[] (Ctl.EtatSur imply chaud)</formula>
+			<comment>Q7 - Pas de mise en securite pour la temperature sans stimulus reel.</comment>
+		</query>
+	</queries>
+</nta>

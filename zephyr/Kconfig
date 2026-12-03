@@ -1,0 +1,59 @@
+mainmenu "GEN1483 - Projet integrateur (Variante 1)"
+
+source "Kconfig.zephyr"
+
+menu "Options du projet GEN1483"
+
+config APP_SOURCE_SIM
+	bool "Demarrer avec la source simulee (A1) au lieu du capteur (A0)"
+	default n
+	help
+	  Modifiable pendant l'execution avec la commande shell : source sim | source mes
+
+config APP_TACHYMETRE
+	bool "Surveiller la vitesse du ventilateur (tachymetre sur D7)"
+	default y
+	help
+	  Mettre a n si le signal de vitesse n'est pas utilisable.
+
+config APP_CAN_VIE_NOEUD2
+	bool "Exiger le message de vie 0x600 du second noeud"
+	default y
+	help
+	  Mettre a n si le banc du labo ne peut pas envoyer 0x600 : la perte du CAN
+	  est alors detectee seulement par l'etat du controleur (erreur passive, bus-off).
+
+config APP_CAN_BOUCLE
+	bool "CAN en boucle interne (sans materiel CAN)"
+	default n
+	help
+	  Le controleur FDCAN se relit lui-meme : pas d'erreur de bus et pas de
+	  message de vie 0x600 exige. A retirer des que le materiel CAN est branche.
+
+config APP_WATCHDOG_MATERIEL
+	bool "Utiliser le watchdog materiel (IWDG, 500 ms)"
+	default y
+
+config APP_LIEN_LINUX
+	bool "Lien MCU-Linux sur lpuart1 (supervision)"
+	default n
+
+config APP_LOCK_TIMEOUT_MS
+	int "Attente maximale du verrou m_etat (ms)"
+	default 5
+
+config APP_CHARGE
+	bool "CFG-1 : T_CHARGE periodique 25 ms / 50 ms"
+	default n
+
+config APP_TEST_S3
+	bool "Version de test S3 (inversion de priorite)"
+	depends on !APP_CHARGE
+	default n
+
+config APP_S3_SANS_HERITAGE
+	bool "S3 : verrou k_sem SANS heritage de priorite"
+	depends on APP_TEST_S3
+	default n
+
+endmenu

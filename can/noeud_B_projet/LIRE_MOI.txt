@@ -1,0 +1,59 @@
+GEN1483 - Projet - Noeud B (second noeud CAN) et essais CAN du projet
+=====================================================================
+
+ROLE DU NOEUD B
+---------------
+La deuxieme UNO Q est le second noeud demande par le cahier (5.1.1) : elle
+acquitte les trames, cree le trafic concurrent et permet la faute controlee.
+ - envoie le message de vie 0x600 toutes les 100 ms (notre carte passe en
+   DEGRADE si elle ne le recoit plus pendant 500 ms) ;
+ - envoie les commandes 0x100 tapees dans sa console ;
+ - recoit 0x080 (alarme), 0x180 (etat), 0x200 (mesures), 0x400 (diagnostic)
+   et compte les trous de sequence ;
+ - envoie, sur demande, le trafic de fond 0x300 toutes les 1 ms.
+Il n'envoie jamais un ID que notre carte envoie deja (deux noeuds sur le meme
+ID avec des donnees differentes = erreurs de bus).
+
+COMPILATION
+-----------
+Noeud B (dans can/noeud_B_projet) :
+    west build -p always -b arduino_uno_q/stm32u585xx -d build .
+Notre carte (noeud A, dans zephyr) sur le VRAI bus :
+    west build -p always -b arduino_uno_q/stm32u585xx -d build_can . -- -DEXTRA_CONF_FILE=can_reel.conf
+  Demonstration (CAN reel + supervision Linux) :
+    west build -p always -b arduino_uno_q/stm32u585xx -d build_demo . -- -DEXTRA_CONF_FILE="can_reel.conf;linux.conf"
+  can_reel.conf retire la boucle interne et active les statistiques CAN.
+  Sans ce fichier, le projet reste en boucle interne (utile sans transceiver).
+
+TERMINAUX
+---------
+Redirections et terminaux : voir la procedure de laboratoire. En bref :
+  carte projet (A) : GDB sur 3333 avec zephyr/charger_rtt.gdb, console 9090
+                     (tests/analyse/console_rtt.py, comme d'habitude) ;
+  noeud B          : GDB sur 3334 avec outils/charger_B.gdb,
+                     console : python outils\console_rtt.py 9091 console_B.txt
+Lancer B en premier ("continue"), puis la carte projet.
+
+COMMANDES DU NOEUD B (dans sa console)
+--------------------------------------
+  vie on / vie off                 message de vie 0x600 marche / arret
+  trafic on / trafic off           trafic de fond 0x300 toutes les 1 ms (CFG-2)
+  ecoute on / ecoute off           afficher chaque trame recue (octets en hexadecimal)
+  cmd <type> <valeur> <seq> [dlc]  commande 0x100 ; dlc = 3 par defaut
+                                   type 1 = forcer ventilateur (0, 50 ou 100)
+                                   type 2 = acquitter ; type 3 = maintenance (1 entree, 0 sortie)
+                                   seq : 1, 2, 3... (la carte accepte un ecart de 1 a 3)
+  trace                            50 periodes de 0x180 et de 0x200 (us), min / moyenne / max
+  bilan                            trames recues, trous de sequence, etat du bus
+Les changements de mode de notre carte et les alarmes 0x080 s'affichent toujours.
+
+RESULTATS ATTENDUS (detail dans la procedure de laboratoire)
+------------------------------------------------------------
+  trace           : periodes de 100 +/- 5 ms
+  cmd 1 100 1     : COMMANDE_OK sur la carte, ventilateur a 100 %
+  rejets          : cmd 1 100 2 2 -> code 1 (2 octets) ; cmd 9 0 2 -> code 2 ;
+                    cmd 1 37 2 -> code 3 ; commande en DEGRADE -> code 4 ;
+                    seq deja utilisee -> code 6 (le code 5, commande perimee,
+                    ne se provoque pas de l'exterieur)
+  vie off         : FAUTE,6 et MODE,516 ; vie on : MODE,1026 apres 5 s
+  trafic on       : CFG-2 ; nos trames (ID plus petits) passent avant 0x300

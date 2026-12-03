@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+	<declaration>// GEN1483 - Variante 1 - Jalon 4 : automate temporise du reamement (directive 1 du Jalon 3)
+// Unite de temps : 1 ms. Le systeme demarre en Etat sur (verrouille).
+const int APPUI_REARM = 3000;  // REARMEMENT_APPUI_MS
+const int RELACHE_MIN = 500;   // BOUTON_RELACHE_MS
+const int DUREE_MIN = 1;       // l'utilisateur (ou un rebond) ne change pas d'etat plus d'une fois par ms
+bool appuye = false;           // etat physique du bouton
+bool relache_vu = false;       // Etat sur : relachement observe depuis l'entree
+bool maintenu_depuis_rearm = false;
+bool arret_pendant_maintien = false;   // VIOLATION si vrai (defaut corrige)
+chan appui, relache;
+</declaration>
+	<template>
+		<name x="5" y="5">Bouton</name>
+		<declaration>clock b;   // duree depuis le dernier changement</declaration>
+		<location id="id0" x="-136" y="0">
+			<name x="-170" y="-34">Relache</name>
+		</location>
+		<location id="id1" x="136" y="0">
+			<name x="126" y="-34">Appuye</name>
+		</location>
+		<init ref="id0"/>
+		<transition>
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="-68" y="-76">b &gt;= DUREE_MIN</label>
+			<label kind="synchronisation" x="-68" y="-59">appui!</label>
+			<label kind="assignment" x="-68" y="-42">appuye = true, b = 0</label>
+			<nail x="0" y="-42"/>
+		</transition>
+		<transition>
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-68" y="42">b &gt;= DUREE_MIN</label>
+			<label kind="synchronisation" x="-68" y="59">relache!</label>
+			<label kind="assignment" x="-68" y="76">appuye = false, b = 0, maintenu_depuis_rearm = false</label>
+			<nail x="0" y="42"/>
+		</transition>
+	</template>
+	<template>
+		<name>Controle</name>
+		<declaration>clock h;   // duree de l'appui de reamement
+clock r;   // duree du relachement apres reamement</declaration>
+		<location id="id2" x="-408" y="0">
+			<name x="-450" y="-42">EtatSur_AttRelache</name>
+		</location>
+		<location id="id3" x="-204" y="0">
+			<name x="-238" y="-42">EtatSur_Pret</name>
+		</location>
+		<location id="id4" x="0" y="0">
+			<name x="-34" y="-42">EtatSur_Appui</name>
+			<label kind="invariant" x="-34" y="17">h &lt;= APPUI_REARM</label>
+		</location>
+		<location id="id5" x="204" y="0">
+			<name x="170" y="-42">Fonct_Desarme</name>
+		</location>
+		<location id="id6" x="408" y="0">
+			<name x="374" y="-42">Fonct_Relache</name>
+			<label kind="invariant" x="374" y="17">r &lt;= RELACHE_MIN</label>
+		</location>
+		<location id="id7" x="612" y="0">
+			<name x="578" y="-42">Fonct_Arme</name>
+		</location>
+		<location id="id8" x="612" y="170">
+			<name x="578" y="187">ArretManuel</name>
+			<committed/>
+		</location>
+		<init ref="id2"/>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-374" y="-25">relache?</label>
+			<label kind="assignment" x="-374" y="0">relache_vu = true</label>
+		</transition>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-374" y="51">!appuye</label>
+			<label kind="assignment" x="-374" y="68">relache_vu = true</label>
+			<nail x="-306" y="51"/>
+		</transition>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="-476" y="-110">appui?</label>
+			<nail x="-442" y="-76"/>
+			<nail x="-374" y="-76"/>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="-170" y="-25">appui?</label>
+			<label kind="assignment" x="-170" y="0">h = 0</label>
+		</transition>
+		<transition>
+			<source ref="id4"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-136" y="51">relache?</label>
+			<nail x="-102" y="68"/>
+		</transition>
+		<transition>
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="34" y="-59">h &gt;= APPUI_REARM</label>
+			<label kind="assignment" x="34" y="-25">relache_vu = false, maintenu_depuis_rearm = true</label>
+		</transition>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="170" y="-110">appui?</label>
+			<nail x="170" y="-76"/>
+			<nail x="238" y="-76"/>
+		</transition>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="272" y="-25">relache?</label>
+			<label kind="assignment" x="272" y="0">r = 0</label>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="272" y="51">appui?</label>
+			<nail x="306" y="68"/>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="450" y="-25">r &gt;= RELACHE_MIN</label>
+		</transition>
+		<transition>
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="620" y="68">appui?</label>
+			<label kind="assignment" x="620" y="85">arret_pendant_maintien = maintenu_depuis_rearm</label>
+		</transition>
+		<transition>
+			<source ref="id8"/>
+			<target ref="id2"/>
+			<label kind="assignment" x="-204" y="178">relache_vu = false</label>
+			<nail x="-408" y="170"/>
+		</transition>
+	</template>
+	<system>Btn = Bouton();
+Ctl = Controle();
+system Btn, Ctl;
+</system>
+	<queries>
+		<query>
+			<formula>A[] not arret_pendant_maintien</formula>
+			<comment>R1 - Le bouton maintenu apres un reamement ne relance jamais l'arret manuel (defaut du Jalon 3 corrige).</comment>
+		</query>
+		<query>
+			<formula>A[] (Ctl.EtatSur_Appui imply relache_vu)</formula>
+			<comment>R2 - Le reamement n'est compte que sur un nouvel appui, apres un relachement en Etat sur.</comment>
+		</query>
+		<query>
+			<formula>A[] (Ctl.EtatSur_Appui imply Ctl.h &lt;= APPUI_REARM)</formula>
+			<comment>R3 - Le reamement intervient au plus tard apres 3 s d'appui continu.</comment>
+		</query>
+		<query>
+			<formula>A[] (Ctl.Fonct_Arme imply !appuye)</formula>
+			<comment>R4 - L'arret manuel n'est re-arme que bouton relache.</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; Ctl.Fonct_Arme</formula>
+			<comment>R5 - Un cycle complet reamement puis re-armement de l'arret est possible.</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; Ctl.ArretManuel</formula>
+			<comment>R6 - L'arret manuel reste possible apres un reamement (nouvel appui).</comment>
+		</query>
+		<query>
+			<formula>A[] not deadlock</formula>
+			<comment>R7 - Aucun blocage.</comment>
+		</query>
+	</queries>
+</nta>

@@ -1,0 +1,13 @@
+/* Noeud B du projet : FDCAN1 sur PA11/PA12 a 500 kbit/s (meme reglage que le projet et le TP5). */
+/ {
+    chosen {
+        zephyr,canbus = &fdcan1;
+    };
+};
+
+&fdcan1 {
+    status = "okay";
+    pinctrl-0 = <&fdcan1_rx_pa11 &fdcan1_tx_pa12>;
+    pinctrl-names = "default";
+    bitrate = <500000>;
+};

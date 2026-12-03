@@ -24,6 +24,9 @@ La chaîne de protection (acquisition → validation → décision → commande 
 | Isolement simulé (DEL bleue) | D11 | GPIO | DEL ou relais signal |
 | Marqueur début de mesure | D12 | GPIO | Basculé par T_ACQUISITION |
 | Marqueur fin de mesure | D13 | GPIO | Basculé par T_SECURITE |
+| Marqueurs S3 | A2 / A3 | GPIO | Mesure du blocage (scénario S3) |
+| Fil de vitesse du ventilateur | D7 | Entrée | Non branché pour l'instant |
+| Console | USB-C (RTT) | — | D0 / D1 restent libres |
 
 ## Matériel
 
@@ -36,7 +39,7 @@ La chaîne de protection (acquisition → validation → décision → commande 
 | Bouton | Module KY-004 | En main |
 | Capteur de température | TMP36 | Commandé par le labo (repli : source simulée A1) |
 | Contact de porte | Contact à lame + aimant | Commandé (repli : fil D2–GND) |
-| CAN | Transceiver 3,3 V + second nœud (matériel commun du labo) | Pas encore reçu |
+| CAN | 2 × Adafruit CAN Pal 5708 (TJA1051T/3, alimentés en 3,3 V, terminaison ON) + second Arduino UNO Q (`can/noeud_B_projet`) | Configuration retenue ; essais sur le bus à faire |
 | Instruments | Oscilloscope Keysight DSO-X 2022A, multimètre Amprobe AM-140-A | Laboratoire |
 
 ## Commande du ventilateur (KSP2222A)
@@ -58,5 +61,5 @@ Vérification au multimètre : ≈ 0,2 V au collecteur en ÉTAT SÛR (ventilateu
 
 ## Versions logicielles
 
-- Zephyr v4.5.0-rc3 (référence UQO du laboratoire)
+- Zephyr v4.5.0-rc3 (référence UQO du laboratoire), cible `arduino_uno_q/stm32u585xx`
 - Compilé aussi en Zephyr v4.3.2 (SDK 0.17.4) : 0 avertissement sur les 4 builds (`build_nominal`, `build_cfg1`, `build_s3`, `build_s3_sans`)
