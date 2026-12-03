@@ -28,7 +28,7 @@
 | 09 | 100,16 | 19 | 98,904 |
 | 10 | 68,368 | 20 | 68,672 |
 
-Pour 16 des 20 essais, la trace CSV a été exportée et le retard recalculé (`tests/analyse/latence_et03.py`) : écart < 0,17 ms avec la valeur affichée.
+Les 20 essais ont une photo de l'écran ; 16 ont aussi une trace CSV (2 000 points, pas de 0,1 ms). Les essais 07, 16, 17 et 18 n'ont que la photo.
 
 | Statistique | Externe A1 → D6 (N = 20) | Interne m1 → commande (N = 33) |
 |-------------|--------------------------|--------------------------------|
@@ -59,9 +59,10 @@ Le journal du J3 mesurait l'écart entre deux réveils de T_ACQUISITION (lecture
 
 Correction : tolérance portée à 3,0 °C (`SAUT_CONFIRM_X10 = 30` dans `config.h`). Un pic isolé reste rejeté. Les 20 essais seront refaits pour vérifier qu'aucune `LATENCE_US` ne dépasse 50,1 ms.
 
-## Fichiers bruts (à ajouter)
+## Fichiers bruts
 
-- `donnees_brutes/oscilloscope/jalon4_ET03/et03_essai*.csv` + `correspondance_essais.csv`
-- `donnees_brutes/oscilloscope/et03_latences_affichees_cfg0.csv`
-- `donnees_brutes/photos/photo_oscillo_ET03_essai01…20.jpg`
-- `donnees_brutes/console_ET03_cfg0.txt` (33 lignes `LATENCE_US`)
+- [`donnees_brutes/oscilloscope/jalon4_ET03/`](../donnees_brutes/oscilloscope/jalon4_ET03) : `et03_essaiXX.csv` (16 traces)
+- [`donnees_brutes/oscilloscope/et03_latences_affichees_cfg0.csv`](../donnees_brutes/oscilloscope/et03_latences_affichees_cfg0.csv) : les 20 retards affichés
+- [`donnees_brutes/photos/`](../donnees_brutes/photos) : `photo_oscillo_ET03_essai01…20.jpg`
+- [`donnees_brutes/console_ET03_cfg0.txt`](../donnees_brutes/console_ET03_cfg0.txt) : 33 lignes `LATENCE_US`
+- Figures : [`rapport/figures/jalon4/`](../rapport/figures/jalon4) (`trace_essai09.png`, `distribution_latences.png`, `chronogramme_et03_j4.png`)

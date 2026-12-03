@@ -11,7 +11,7 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 | **Léa Durrice Tahoc Wokam** ([@AnonymousCandela](https://github.com/AnonymousCandela)) | Domaine temps réel STM32U585 / Zephyr, modèle de tâches et ordonnançabilité, IPC, stratégie de mesure ET-03, automate temporisé et requêtes, plan d’essais, traçabilité |
 | **Armel Tigue Fopa** | Architecture MCU–Linux et broches, plan CAN, supervision Linux, correction du réarmement, interface de commande du ventilateur, scénarios de faute, procédure de démonstration |
 
-> **Statut : en cours.** Jalons 1 à 4 remis ; démonstration finale le 8 décembre 2026. Le volet CAN physique attend le matériel du laboratoire.
+> **Statut : en cours.** Jalons 1 à 4 remis ; version actuelle du code et des données (pas la version finale) ; démonstration le 8 décembre 2026. Le code du CAN réel (deux UNO Q + transceivers CAN Pal) et la supervision Linux sont prêts ; leurs essais sur le banc restent à faire.
 
 ## Résultats à ce jour
 
@@ -54,70 +54,122 @@ Petite armoire contenant des équipements électroniques ou des batteries **simu
 | [`modeles/machine_etats.md`](modeles/machine_etats.md) | Modes, priorité des gardes, réarmement, automates temporisés et requêtes |
 | [`modeles/tracabilite.md`](modeles/tracabilite.md) | Exigence → modèle → code → essai → preuve |
 | [`modeles/risques_et_conception.md`](modeles/risques_et_conception.md) | Registre des risques, comparaison hystérésis vs pente |
-| [`can/plan_can.md`](can/plan_can.md) | Identifiants, priorités, vérification du bus |
+| [`can/plan_can.md`](can/plan_can.md) | Identifiants, contenu des trames, codes de mode et de rejet, vérification du bus |
+| [`can/configuration_finale.md`](can/configuration_finale.md) | Câblage CAN Pal, terminaisons, second nœud |
+| [`can/noeud_B_projet/`](can/noeud_B_projet) | Programme Zephyr du second nœud (message de vie, commandes, réception) |
+| [`modeles/jalon4/`](modeles/jalon4) | Automates temporisés UPPAAL (`.xml`) et requêtes (`.q`) |
+| [`donnees_brutes/`](donnees_brutes) | Consoles RTT, dumps CSV, traces et photos d’oscilloscope |
+| [`rapport/`](rapport) | Rapport (version actuelle, en cours), jalons remis, figures |
 | [`tests/plan_essais.md`](tests/plan_essais.md) | Scénarios S1 à S6, critères, fautes injectées, démonstration |
 | [`tests/resultats_et03.md`](tests/resultats_et03.md) | Mesures de latence ET-03 |
 
-## Matériel
+## 1. Matériel
 
-- Arduino UNO Q – STM32U585 (Zephyr) + QRB2210 (Linux)
-- Ventilateur 5 V Delta ASB0305HA commandé par transistor NPN KSP2222A (PWM 50 Hz sur D6) + diode de roue libre 1N5818
-- Stimulus de température : potentiomètre + inverseur sur A1 (capteur TMP36 sur A0 à l’arrivée)
-- Bouton arrêt / réarmement KY-004 (D3), contact de porte (D2)
-- DEL d’état verte / jaune / rouge / bleue (D8 à D11), marqueurs de mesure D12 / D13
-- CAN : FDCAN1 (D4 / D5), 500 kbit/s, transceiver 3,3 V + 2 × 120 Ω (matériel du laboratoire)
-- Instruments : oscilloscope Keysight DSO-X 2022A, multimètre Amprobe AM-140-A
+| Élément | Modèle | Broche(s) UNO Q |
+|---|---|---|
+| Carte | Arduino UNO Q (STM32U585 + QRB2210) | — |
+| Capteur de température | TMP36 (+ 100 kΩ vers la masse) | A0 |
+| Source simulée / stimulus | Potentiomètre 10 kΩ ou interrupteur DPDT + diviseurs | A1 |
+| Contact de porte | Interrupteur à lame ou micro-interrupteur vers la masse | D2 |
+| Bouton d'arrêt / réarmement | Bouton-poussoir vers la masse | D3 |
+| Ventilateur | Delta ASB0305HA 5 V 0,2 A (3 fils), transistor NPN KSP2222A (base 470 Ω, tirage 2,2 kΩ côté D6 vers 3,3 V), diode 1N5818 | D6 (PWM 50 Hz), D7 (fil de vitesse, non branché pour l’instant) |
+| DEL | Verte, jaune, rouge, bleue (isolement) + 330 Ω | D8, D9, D10, D11 |
+| Marqueurs de mesure | Sondes d'oscilloscope | D12, D13, A2, A3 |
+| Console | Câble USB-C (RTT) | aucune broche |
+| Matériel CAN | Adafruit CAN Pal 5708 (TJA1051T/3) alimenté en 3,3 V, terminaison ON ; second nœud = deuxième UNO Q (`can/noeud_B_projet`) | D4 (TX), D5 (RX) |
 
-> Basse tension uniquement : aucune vraie batterie ni source de chaleur dangereuse.
+D0 et D1 restent libres (la console passe par RTT).
 
-## Versions des outils
+## 2. Environnement (postes du labo)
 
-| Outil | Version |
-|-------|---------|
-| Zephyr | v4.5.0-rc3 (référence UQO) ; aussi compilé en v4.3.2 |
-| Zephyr SDK | 0.17.4 |
-| Vérification formelle | UPPAAL |
-| Analyse des mesures | Python |
+| Élément | Valeur |
+|---|---|
+| Poste | Windows PowerShell du labo, qualifié au TP0 (Référence UQO `C:\ProgramData\UQO\Zephyr\Reference`) |
+| Cible | `arduino_uno_q/stm32u585xx` |
+| Chargement | GDB par `adb` + `arduino-debug` (port 3333) |
+| Console et shell | RTT (port 9090), lus avec `tests/analyse/console_rtt.py` |
+| Vérifié aussi avec | Zephyr v4.3.2 + SDK 0.17.4 (compilation sans avertissement des 4 versions) |
 
-## Compilation (domaine Zephyr)
+## 3. Compiler (depuis le dossier `zephyr`, terminal initialisé comme dans le guide commun)
 
-```bash
-west build -b <carte> zephyr          # build_nominal
-west flash
+```
+west build -p always -b arduino_uno_q/stm32u585xx -d build_nominal .
+west build -p always -b arduino_uno_q/stm32u585xx -d build_cfg1 . -- -DEXTRA_CONF_FILE=charge.conf
+west build -p always -b arduino_uno_q/stm32u585xx -d build_s3 . -- -DEXTRA_CONF_FILE=s3.conf
+west build -p always -b arduino_uno_q/stm32u585xx -d build_s3_sans . -- -DEXTRA_CONF_FILE=s3_sans.conf
+west build -p always -b arduino_uno_q/stm32u585xx -d build_linux . -- -DEXTRA_CONF_FILE=linux.conf
+west build -p always -b arduino_uno_q/stm32u585xx -d build_can . -- -DEXTRA_CONF_FILE=can_reel.conf
+west build -p always -b arduino_uno_q/stm32u585xx -d build_demo . -- -DEXTRA_CONF_FILE="can_reel.conf;linux.conf"
+west build -p always -b arduino_uno_q/stm32u585xx -d build_cfg1_can . -- -DEXTRA_CONF_FILE="can_reel.conf;charge.conf"
 ```
 
-Builds de test : `build_cfg1` (charge CPU), `build_s3` / `build_s3_sans` (inversion de priorité, avec / sans héritage).
+CFG-0 et CFG-2 utilisent `build_can` (CFG-2 = le nœud B envoie en plus 0x300 toutes les 1 ms, Linux arrêté) ; CFG-1 sur le vrai bus utilise `build_cfg1_can`. `linux.conf` active le lien de supervision vers Linux (lpuart1 ↔ `/dev/ttyHS1`) ; `can_reel.conf` retire la boucle interne du CAN pour le vrai bus. Sans eux, le CAN reste en boucle interne et le lien Linux est désactivé.
 
-## Lancement (supervision Linux)
+Le code de test (`charge.c`, `test_s3.c`) n'est compilé que dans ses versions : **la version nominale n'en contient aucune ligne.**
 
-[Voir `linux_supervision/` – à compléter]
+## 4. Charger et ouvrir la console
 
-## Scénario de démonstration
+```
+# Terminal B (laisser ouvert)
+adb forward --remove tcp:3333
+adb forward tcp:3333 tcp:3333
+adb shell arduino-debug
 
-1. Mise sous tension : AUTOTEST 2 s puis NOMINAL
-2. 30 → 45 °C : AVERTISSEMENT, ventilateur 50 %
-3. Échelon à 68 °C : ÉTAT SÛR, latence mesurée à l’oscilloscope (A1 → D6)
-4. Réarmement : nouvel appui de 3 s après relâchement
-5. Faute capteur : DÉGRADÉ puis retour automatique
-6. Blocage de tâche : watchdog → ÉTAT SÛR
-7. Linux arrêté (et CAN coupé si disponible) : protection inchangée
+# Terminal A (dossier zephyr) : load + main + RTT sur 9090 en une commande
+& $GDB ".\build_nominal\zephyr\zephyr.elf" -x charger_rtt.gdb
 
-Procédure détaillée : [`tests/plan_essais.md`](tests/plan_essais.md#démonstration)
+# Terminal C (racine du projet) : console interactive enregistrée
+adb forward --remove tcp:9090
+adb forward tcp:9090 tcp:9090
+python .\tests\analyse\console_rtt.py .\donnees_brutes\console_<date>.txt
 
-## Organisation du dépôt
+# Puis dans GDB : continue
+```
+
+Fin de session dans GDB : Ctrl+C, `monitor rtt server stop 9090`, `monitor rtt stop`, `detach`, `quit`.
+
+## 5. Commandes du shell (à taper dans la console RTT)
+
+| Commande | Rôle |
+|---|---|
+| `etat` | Mode, température, source, ventilateur, porte, compteurs |
+| `source sim` / `source mes` | Choisir A1 (simulé) ou A0 (capteur) |
+| `mesures reset` / `resume` / `dump` / `cout` | Campagne de mesure de C et B |
+| `bloquer acq` / `bloquer ctl` | Bloque une tâche critique 2 s (watchdog) |
+| `kernel thread list`, `kernel thread stacks` | Tâches, priorités, piles |
+| `device list`, `can show <nom>` | Périphériques, état du contrôleur CAN |
+
+Le journal s'affiche tout seul : `J,<temps ms>,<événement>,<valeur>`. `tests/analyse/extraire_dump.py` extrait les mesures de la console en CSV.
+
+## 6. Modes et réarmement
+
+INIT → AUTOTEST (2 s, ventilateur 100 %) → NOMINAL (ventilateur 0 %) ↔ AVERTISSEMENT (50 %).
+Faute gérable → DÉGRADÉ (100 %). Faute critique → ÉTAT SÛR (100 %, verrouillé, isolement, DEL rouge, trame 0x080).
+**Réarmement :** relâcher le bouton, puis un **nouvel** appui de 3 s, quand la température est sous 37 °C depuis 5 s et que le capteur est valide. Le système repasse alors par l'AUTOTEST. L'arrêt manuel n'est ré-armé qu'après 500 ms de relâchement.
+
+## 7. Scénario de démonstration (8 décembre)
+
+1. Mise sous tension : le ventilateur tourne, l'AUTOTEST dure 2 s, puis NOMINAL (DEL verte).
+2. Potentiomètre vers 45 °C : AVERTISSEMENT (DEL jaune, ventilateur à 50 %).
+3. Inverseur sur « 68 °C » : ÉTAT SÛR en 100 ms au plus (mesure ET-03 à l'oscilloscope).
+4. Réarmement : relâcher, nouvel appui de 3 s, retour en NOMINAL.
+5. Faute capteur (fil retiré) : DÉGRADÉ, puis retour automatique.
+6. Blocage d'une tâche (`bloquer ctl`) : le watchdog met le système en ÉTAT SÛR.
+7. Supervision : `supervision.py` affiche l'état sur Linux ; on l'arrête : LINUX_ABSENT, le mode ne change pas.
+8. CAN : le nœud B affiche les trames 0x180 / 0x200 et l'alarme 0x080 ; `vie off` : passage en DÉGRADÉ ; la protection locale continue (chauffe → ÉTAT SÛR).
+
+## 8. Arborescence
 
 | Dossier | Contenu |
-|---------|---------|
-| `rapport/` | Rapport technique final (PDF) |
-| `presentation/` | Présentation (PDF) |
-| `zephyr/` | Sources Zephyr, CMakeLists.txt, prj.conf, overlays, en-têtes |
-| `linux_supervision/` | Scripts, interface, journaux de supervision |
-| `can/` | Plan CAN, configuration, traces |
-| `modeles/` | Exigences, architecture, tâches, machine à états, automates, traçabilité |
-| `tests/` | Plan d’essais, résultats, scripts d’analyse |
-| `donnees_brutes/` | CSV, journaux, captures oscilloscope |
-| `videos/` | Démonstration nominale, mesure temporelle, injection de faute |
-| `contributions/` | Contributions et déclaration d’usage des outils numériques |
+|---|---|
+| `zephyr/` | Code Zephyr, `prj.conf`, overlay et fichiers `.conf` des versions de test |
+| `linux_supervision/` | Supervision côté Linux (non critique) |
+| `can/` | Plan CAN (identifiants, priorités), configuration finale et programme du second nœud (`noeud_B_projet`) |
+| `modeles/` | Machine à états, séquence critique, chronogramme ; automates temporisés et requêtes (`jalon4/*.xml`, `*.q`) |
+| `tests/` | Console RTT (`console_rtt.py`), extraction des mesures (`extraire_dump.py`), statistiques et RTA (`stats.py`, `rta.py`), modèle de fiche de scénario |
+| `donnees_brutes/` | Console, CSV et photos de la séance (voir son LISEZMOI) |
+| `rapport/` | Rapport (version actuelle, en cours), jalons remis, figures |
+| `contributions/` | Journal des contributions et déclaration des outils numériques |
 
 ## Jalons
 

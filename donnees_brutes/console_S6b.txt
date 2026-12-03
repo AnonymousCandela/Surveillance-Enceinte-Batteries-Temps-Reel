@@ -1,0 +1,67 @@
+# Console RTT ouverte le 2026-11-23T17:32:12
+
+rtt:~$ *** Booting Zephyr OS build v4.5.0-rc3-40-gec98918869ca ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000005
+CAN en boucle interne (sans transceiver)
+Taches demarrees. Tapez 'help' pour les commandes.
+J,4,CAUSE_RESET,5
+J,4,DEMARRAGE,0
+J,5,MODE,1
+J,2005,MODE,260
+J,2005,FAUTE,5
+> etat
+etat
+mode=DEGRADE temp=0.0 C qualite=1 source=SIM(A1) ventil=100% porte=ouverte
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=1 rejets=0
+config=CFG0 tachymetre=0 impulsions
+rtt:~$ J,456158,FAUTE,2
+J,456205,MODE,1029
+J,456205,FAUTE,2
+J,733955,PORTE,0
+J,735155,PORTE,1
+> etat
+etat
+mode=ETAT_SUR temp=0.0 C qualite=1 source=SIM(A1) ventil=100% porte=ouverte
+verrou=1 can_perdu=0 linux_absent=1 echeances=0 fautes=3 rejets=0
+config=CFG0 tachymetre=0 impulsions
+rtt:~$ J,1800105,SAUT,679
+J,1863955,SAUT,292
+> etat
+etat
+mode=ETAT_SUR temp=29.5 C qualite=0 source=SIM(A1) ventil=100% porte=ouverte
+verrou=1 can_perdu=0 linux_absent=1 echeances=0 fautes=3 rejets=0
+config=CFG0 tachymetre=0 impulsions
+rtt:~$ J,1900305,REARMEMENT,0
+J,1900305,BOUTON_ARME,0
+J,1900305,MODE,1281
+J,1901505,BOUTON_ARME,1
+J,1902305,MODE,258
+J,1902355,MODE,515
+J,1914155,SAUT,352
+> etat
+etat
+mode=AVERTISSEMENT temp=29.3 C qualite=0 source=SIM(A1) ventil=50% porte=ouverte
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=3 rejets=0
+config=CFG0 tachymetre=0 impulsions
+rtt:~$ J,1971405,SAUT,355
+J,2011405,SAUT,222
+J,2038805,PORTE,0
+J,2038805,MODE,770
+J,2131855,PORTE,1
+J,2161905,MODE,515
+J,2172555,PORTE,0
+J,2172555,MODE,770
+J,2173955,PORTE,1
+J,2174405,PORTE,0
+J,2182555,PORTE,1
+J,2185605,PORTE,0
+J,2199855,MODE,516
+J,2199855,FAUTE,5
+J,2204955,MODE,1026
+> etat
+etat
+mode=NOMINAL temp=29.6 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=0 impulsions
