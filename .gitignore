@@ -1,6 +1,5 @@
 # Builds Zephyr / west
-build/
-build-*/
+build*/
 twister-out*/
 .west/
 # Python
