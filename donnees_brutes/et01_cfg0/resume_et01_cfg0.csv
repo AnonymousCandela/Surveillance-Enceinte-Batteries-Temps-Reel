@@ -1,0 +1,11 @@
+mesure,valeur
+oscilloscope,Keysight DSOX1202A (statistiques de mesure)
+signal,A2 (impulsion a chaque cycle de T_CONTROLE)
+nombre_periodes,343
+moyenne_ms,50.032
+min_ms,50.000
+max_ms,50.064
+gigue_max_moins_min_ms,0.064
+ecart_type_us,20.330
+attendu,moyenne 50 +/- 0.5 ms ; gigue <= 2 ms
+resultat,respecte
