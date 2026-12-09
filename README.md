@@ -11,9 +11,9 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 | **Léa Durrice Tahoc Wokam** ([@AnonymousCandela](https://github.com/AnonymousCandela)) | Domaine temps réel STM32U585 / Zephyr, modèle de tâches et ordonnançabilité, IPC, stratégie de mesure ET-03, automate temporisé et requêtes, plan d’essais, traçabilité |
 | **Armel Tigue Fopa** | Architecture MCU–Linux et broches, plan CAN, supervision Linux, correction du réarmement, interface de commande du ventilateur, scénarios de faute, procédure de démonstration |
 
-> **Statut : en cours.** Jalons 1 à 4 remis ; projet présenté le 8 décembre 2026. Campagne de mesures du 3 au 6 décembre sur le banc à deux UNO Q reliés en CAN (version actuelle, pas la version finale).
+> **Statut : ✅ terminé.** Jalons 1 à 4 remis ; projet présenté le 8 décembre 2026. Campagne de mesures du 3 au 6 décembre sur le banc final à deux UNO Q reliés en CAN. Seules les vidéos de démonstration restent à ajouter.
 
-## Résultats à ce jour
+## Résultats
 
 | Ce qui est vérifié | Résultat | Conditions |
 |--------------------|----------|------------|
@@ -28,7 +28,14 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 
 Résumé chiffré : [`donnees_brutes/resultats_cahier.csv`](donnees_brutes/resultats_cahier.csv) · détails : [`tests/resultats_et03.md`](tests/resultats_et03.md) · bilan par exigence : [`modeles/tracabilite.md`](modeles/tracabilite.md)
 
-**Reste à faire** : bilan complet du scénario S5 (périodes des trames, latence de 0x080 sous trafic), essai du watchdog (S6-a), capteur TMP36 réel, vidéos.
+**Reste à faire** : vidéos de démonstration.
+
+## Montage final
+
+| Vue d’ensemble du banc | Mesure ET-03 à l’oscilloscope | Tension du capteur au multimètre |
+|:---:|:---:|:---:|
+| ![Montage final vu de dessus](donnees_brutes/photos/montage_final_vue_dessus.jpg) | ![Oscilloscope : retard surchauffe → protection de 83,3 ms](donnees_brutes/photos/montage_final_oscillo_ET03_83ms.jpg) | ![Multimètre : 0,7997 V sur A1](donnees_brutes/photos/montage_final_multimetre_A1_0V7997.jpg) |
+| Les deux UNO Q reliés par le bus CAN (câble violet), DEL d’état, ventilateur et enceinte imprimée en 3D | Retard mesuré de **83,3 ms** entre la surchauffe et la protection (exigence ≤ 200 ms) | **0,7997 V** sur l’entrée A1, soit environ 30 °C |
 
 ## Variante 1 – Enceinte de stockage de batteries / armoire électronique industrielle
 
