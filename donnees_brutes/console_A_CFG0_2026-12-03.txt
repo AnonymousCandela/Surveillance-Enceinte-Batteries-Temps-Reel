@@ -1,0 +1,827 @@
+# Console RTT ouverte le 2026-12-03T17:38:11
+*** Booting Zephyr OS build v4.5.0-5815-gc13d467369c2 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000005
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,5
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,2001,MODE,260
+J,2001,FAUTE,6
+J,2301,CAN_ETAT,2
+J,10651,SAUT,215
+J,11751,SAUT,387
+J,14001,SAUT,302
+J,15051,SAUT,236
+J,15351,SAUT,374
+J,18551,SAUT,126
+J,35601,SAUT,347
+J,42251,SAUT,504
+J,47551,SAUT,218
+J,52901,SAUT,170
+J,56651,SAUT,250
+J,63201,SAUT,220
+J,75901,SAUT,352
+J,96101,SAUT,205
+J,99151,SAUT,375
+J,99551,SAUT,46
+J,100351,SAUT,227
+J,114201,SAUT,393
+J,114601,SAUT,239
+J,116001,SAUT,232
+J,116501,SAUT,247
+J,120901,SAUT,369
+J,133201,SAUT,182
+J,135001,SAUT,535
+J,137001,SAUT,417
+J,139001,SAUT,123
+J,141001,SAUT,247
+J,141351,SAUT,346
+J,146801,SAUT,205
+J,149551,SAUT,232
+J,150451,SAUT,300
+J,151201,SAUT,304
+J,154901,SAUT,393
+J,157351,SAUT,201
+J,168601,SAUT,200
+J,169301,SAUT,369
+J,169701,SAUT,304
+J,172001,SAUT,242
+J,177351,SAUT,244
+J,178951,SAUT,403
+J,186301,SAUT,292
+J,203601,SAUT,373
+J,207101,SAUT,238
+J,209101,SAUT,241
+J,209451,SAUT,402
+J,209501,SAUT,519
+J,209851,SAUT,340
+J,211001,SAUT,204
+J,221251,SAUT,409
+J,228801,SAUT,235
+J,233951,SAUT,402
+J,237501,SAUT,351
+J,254601,SAUT,516
+J,255351,SAUT,498
+J,260101,SAUT,220
+J,262751,SAUT,207
+J,263701,SAUT,392
+J,268201,SAUT,202
+J,274501,SAUT,390
+J,278451,SAUT,216
+J,288101,SAUT,296
+J,292151,SAUT,249
+J,295101,SAUT,111
+J,297951,SAUT,246
+J,309201,SAUT,448
+J,314201,SAUT,405
+J,317451,SAUT,394
+J,330801,SAUT,362
+J,333651,SAUT,191
+J,334601,SAUT,414
+J,342501,SAUT,551
+J,351651,SAUT,246
+J,351701,SAUT,410
+J,369701,SAUT,300
+J,370601,SAUT,236
+J,373101,SAUT,308
+J,377301,SAUT,110
+J,380851,SAUT,394
+J,394101,SAUT,198
+J,406301,SAUT,308
+J,406401,SAUT,206
+J,412201,SAUT,117
+J,416401,SAUT,290
+J,418051,SAUT,167
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,260
+J,2001,FAUTE,4
+> 
+
+> can show can@4000a400
+rtt:~$ can show can@4000a400
+core clock:      160000000 Hz
+max bitrate:     1000000 bps
+max std filters: 28
+max ext filters: 8
+capabilities:    normal loopback listen-only 
+mode:            normal 
+state:           error-active
+rx errors:       0
+tx errors:       0
+timing:          sjw 1..128, prop_seg 0..0, phase_seg1 2..256, phase_seg2 2..128, prescaler 1..512
+transceiver:     passive/none
+statistics:
+  bit errors:    0
+    bit0 errors: 0
+    bit1 errors: 0
+  stuff errors:  0
+  crc errors:    0
+  form errors:   0
+  ack errors:    0
+  rx overruns:   0
+rtt:~$ J,149401,SAUT,696
+J,149451,FAUTE,1
+J,149451,LATENCE_US,50051
+J,149451,MODE,1029
+J,149451,FAUTE,1
+J,161651,SAUT,306
+J,171501,REARMEMENT,0
+J,171501,BOUTON_ARME,0
+J,171501,MODE,1281
+J,172251,BOUTON_ARME,1
+J,173501,MODE,260
+J,173501,FAUTE,4
+J,181701,SAUT,137
+J,182801,SAUT,698
+J,182851,FAUTE,1
+J,182851,LATENCE_US,50050
+J,182851,MODE,1029
+J,182851,FAUTE,1
+J,212801,SAUT,304
+J,221201,REARMEMENT,0
+J,221201,BOUTON_ARME,0
+J,221201,MODE,1281
+J,222251,BOUTON_ARME,1
+J,223201,MODE,260
+J,223201,FAUTE,4
+J,225551,SAUT,683
+J,225601,FAUTE,1
+J,225601,LATENCE_US,50089
+J,225601,MODE,1029
+J,225601,FAUTE,1
+J,272801,SAUT,298
+J,280151,REARMEMENT,0
+J,280151,BOUTON_ARME,0
+J,280151,MODE,1281
+J,280701,SAUT,392
+J,281051,BOUTON_ARME,1
+J,282151,MODE,260
+J,282151,FAUTE,4
+> etat
+etat
+mode=DEGRADE temp=30.1 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=10 rejets=0
+config=CFG0 tachymetre=0 impulsions
+> etat
+rtt:~$ etat
+mode=DEGRADE temp=30.2 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=10 rejets=0
+config=CFG0 tachymetre=0 impulsions
+rtt:~$ J,484601,SAUT,201
+J,528401,SAUT,168
+> 
+
+> etat
+rtt:~$ etat
+mode=DEGRADE temp=30.1 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=10 rejets=0
+config=CFG0 tachymetre=0 impulsions
+> etat
+rtt:~$ etat
+mode=DEGRADE temp=30.2 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=10 rejets=0
+config=CFG0 tachymetre=0 impulsions
+> etat
+rtt:~$ etat
+mode=DEGRADE temp=30.8 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=10 rejets=0
+config=CFG0 tachymetre=0 impulsions
+rtt:~$ J,831651,SAUT,163
+J,1297601,SAUT,165
+# Console RTT ouverte le 2026-12-03T18:29:20
+# Console RTT ouverte le 2026-12-03T18:30:06
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000005
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,5
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,258
+J,46301,SAUT,238
+J,231401,CAN_ETAT,2
+J,231401,CAN_ETAT,100
+J,231401,MODE,516
+J,231401,FAUTE,6
+J,250901,SAUT,381
+J,260551,SAUT,442
+J,271801,CAN_ETAT,1
+J,272901,CAN_ETAT,101
+J,273201,CAN_ETAT,0
+J,277901,MODE,1026
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,258
+> etat
+etat
+mode=NOMINAL temp=29.8 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=0 rejets=0
+config=CFG0 tachymetre=481 impulsions
+rtt:~$ J,68851,SAUT,368
+J,152101,MODE,515
+J,152251,MODE,770
+J,179201,SAUT,160
+J,299501,MODE,515
+J,299701,MODE,770
+J,549151,SAUT,152
+J,694701,SAUT,417
+J,922551,SAUT,229
+J,1005751,SAUT,121
+J,1129851,SAUT,353
+J,1606551,SAUT,385
+J,1762701,SAUT,688
+J,1762751,FAUTE,1
+J,1762751,LATENCE_US,50050
+J,1762751,MODE,517
+J,1762751,FAUTE,1
+J,1839651,SAUT,632
+J,1926351,SAUT,639
+J,1982401,SAUT,581
+J,2120851,SAUT,771
+J,2221301,SAUT,633
+J,2661151,SAUT,293
+J,2682951,REARMEMENT,0
+J,2682951,BOUTON_ARME,0
+J,2682951,MODE,1281
+J,2683701,BOUTON_ARME,1
+J,2684951,MODE,258
+J,2724051,SAUT,686
+J,2724101,FAUTE,1
+J,2724101,LATENCE_US,50088
+J,2724101,MODE,517
+J,2724101,FAUTE,1
+J,2732151,SAUT,306
+J,2744051,REARMEMENT,0
+J,2744051,BOUTON_ARME,0
+J,2744051,MODE,1281
+J,2744851,BOUTON_ARME,1
+J,2746051,MODE,258
+J,2756251,SAUT,667
+J,2756301,FAUTE,1
+J,2756301,LATENCE_US,50088
+J,2756301,MODE,517
+J,2756301,FAUTE,1
+J,2767301,SAUT,304
+J,2776101,REARMEMENT,0
+J,2776101,BOUTON_ARME,0
+J,2776101,MODE,1281
+J,2777001,BOUTON_ARME,1
+J,2778101,MODE,258
+J,2784701,SAUT,668
+J,2784751,FAUTE,1
+J,2784751,LATENCE_US,50051
+J,2784751,MODE,517
+J,2784751,FAUTE,1
+J,2786751,SAUT,798
+J,2797401,SAUT,297
+J,2808351,REARMEMENT,0
+J,2808351,BOUTON_ARME,0
+J,2808351,MODE,1281
+J,2809151,BOUTON_ARME,1
+J,2810351,MODE,258
+J,2818601,SAUT,675
+J,2818651,FAUTE,1
+J,2818651,LATENCE_US,50051
+J,2818651,MODE,517
+J,2818651,FAUTE,1
+J,2829501,SAUT,303
+J,2843751,REARMEMENT,0
+J,2843751,BOUTON_ARME,0
+J,2843751,MODE,1281
+J,2844551,BOUTON_ARME,1
+J,2845751,MODE,258
+J,2855251,SAUT,677
+J,2855301,FAUTE,1
+J,2855301,LATENCE_US,50088
+J,2855301,MODE,517
+J,2855301,FAUTE,1
+J,2864751,SAUT,311
+J,2875001,REARMEMENT,0
+J,2875001,BOUTON_ARME,0
+J,2875001,MODE,1281
+J,2875801,BOUTON_ARME,1
+J,2877001,MODE,258
+J,2883951,SAUT,674
+J,2884001,FAUTE,1
+J,2884001,LATENCE_US,50091
+J,2884001,MODE,517
+J,2884001,FAUTE,1
+J,2890701,SAUT,303
+J,2899001,REARMEMENT,0
+J,2899001,BOUTON_ARME,0
+J,2899001,MODE,1281
+J,2899901,BOUTON_ARME,1
+J,2901001,MODE,258
+J,2908851,SAUT,680
+J,2908901,FAUTE,1
+J,2908901,LATENCE_US,50088
+J,2908901,MODE,517
+J,2908901,FAUTE,1
+J,2913651,SAUT,306
+J,2922651,REARMEMENT,0
+J,2922651,BOUTON_ARME,0
+J,2922651,MODE,1281
+J,2923451,BOUTON_ARME,1
+J,2924651,MODE,258
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,258
+J,99101,SAUT,154
+J,188651,SAUT,207
+J,217201,SAUT,146
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,258
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,258
+J,64901,SAUT,688
+J,64951,FAUTE,1
+J,64951,LATENCE_US,50051
+J,64951,MODE,517
+J,64951,FAUTE,1
+J,94101,SAUT,309
+J,101351,REARMEMENT,0
+J,101351,BOUTON_ARME,0
+J,101351,MODE,1281
+J,102151,BOUTON_ARME,1
+J,103351,MODE,258
+J,218501,SAUT,400
+J,327751,MODE,516
+J,327751,FAUTE,5
+J,349101,MODE,1026
+J,538901,MODE,515
+J,539001,MODE,770
+J,571451,SAUT,134
+J,575201,SAUT,122
+J,576351,SAUT,249
+> source mes
+source mes
+Source = MES (A0)
+rtt:~$ J,615451,SAUT,247
+J,620101,SAUT,356
+J,643001,SAUT,-22
+J,643101,SAUT,213
+J,644151,MODE,515
+J,644401,MODE,770
+J,655701,MODE,515
+J,655751,MODE,770
+J,657201,SAUT,349
+J,665451,SAUT,357
+J,687301,SAUT,315
+J,689651,SAUT,348
+J,694301,SAUT,332
+J,698251,SAUT,304
+J,703701,SAUT,357
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,51,FAUTE,1
+J,51,LATENCE_US,49478
+J,51,MODE,261
+J,51,FAUTE,1
+J,101,CAN_ETAT,101
+J,4151,SAUT,308
+J,11351,REARMEMENT,0
+J,11351,BOUTON_ARME,0
+J,11351,MODE,1281
+J,12101,BOUTON_ARME,1
+J,13351,MODE,258
+J,18751,SAUT,683
+J,18801,FAUTE,1
+J,18801,LATENCE_US,50089
+J,18801,MODE,517
+J,18801,FAUTE,1
+J,28851,SAUT,309
+J,35101,REARMEMENT,0
+J,35101,BOUTON_ARME,0
+J,35101,MODE,1281
+J,35901,BOUTON_ARME,1
+J,37101,MODE,258
+> etatsource mes
+etatsource mes
+etatsource: command not found
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=29.7 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6607 impulsions
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=29.6 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6607 impulsions
+> source mes
+rtt:~$ source mes
+Source = MES (A0)
+rtt:~$ J,157851,SAUT,246
+> etat
+etat
+mode=NOMINAL temp=24.5 C qualite=0 source=MES(A0) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6607 impulsions
+rtt:~$ J,182951,MODE,515
+J,183201,MODE,770
+J,186001,MODE,515
+J,186051,MODE,770
+J,187201,MODE,515
+J,187251,MODE,770
+J,187651,MODE,515
+J,187901,MODE,770
+J,190051,SAUT,308
+J,193301,MODE,515
+J,193451,MODE,770
+J,198951,SAUT,184
+J,209901,MODE,515
+J,210051,MODE,770
+J,219851,SAUT,339
+J,224851,SAUT,335
+> etat
+etat
+mode=NOMINAL temp=25.5 C qualite=0 source=MES(A0) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6632 impulsions
+rtt:~$ J,243551,SAUT,338
+J,247451,SAUT,327
+> etat
+etat
+mode=NOMINAL temp=24.2 C qualite=0 source=MES(A0) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6632 impulsions
+rtt:~$ J,262951,SAUT,196
+J,263351,MODE,515
+J,263551,MODE,770
+J,266201,MODE,515
+J,266401,MODE,770
+J,269651,SAUT,331
+J,271301,SAUT,184
+J,285151,SAUT,313
+> etat
+etat
+mode=NOMINAL temp=25.7 C qualite=0 source=MES(A0) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6648 impulsions
+> 
+rtt:~$ 
+> 
+rtt:~$ 
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=26.3 C qualite=0 source=MES(A0) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=6648 impulsions
+rtt:~$ J,309151,MODE,515
+J,309451,MODE,770
+J,311351,SAUT,298
+J,312901,SAUT,365
+J,320001,SAUT,375
+J,325251,SAUT,321
+J,331051,SAUT,339
+J,332701,SAUT,323
+> source sim
+source sim
+Source = SIM (A1)
+rtt:~$ J,337351,MODE,515
+J,338501,MODE,770
+J,374601,PORTE,1
+J,380051,PORTE,0
+J,387751,PORTE,1
+J,388651,PORTE,0
+J,390951,PORTE,1
+J,391751,PORTE,0
+J,394151,PORTE,1
+J,394801,PORTE,0
+J,398951,PORTE,1
+J,399551,PORTE,0
+J,402951,PORTE,1
+J,403601,PORTE,0
+J,406301,PORTE,1
+J,407001,PORTE,0
+J,409751,PORTE,1
+J,410401,PORTE,0
+J,413601,PORTE,1
+J,414301,PORTE,0
+J,419801,PORTE,1
+J,420451,PORTE,0
+J,422151,PORTE,1
+J,422851,PORTE,0
+J,425051,PORTE,1
+J,425751,PORTE,0
+J,427801,PORTE,1
+J,428501,PORTE,0
+J,430301,PORTE,1
+J,430901,PORTE,0
+J,432651,PORTE,1
+J,433251,PORTE,0
+J,435351,PORTE,1
+J,436101,PORTE,0
+J,438451,PORTE,1
+J,439051,PORTE,0
+J,442351,PORTE,1
+J,443001,PORTE,0
+J,447801,PORTE,1
+J,477851,MODE,515
+J,478901,SAUT,189
+J,490101,PORTE,0
+J,490101,MODE,770
+J,581051,SAUT,159
+J,626051,SAUT,210
+J,686801,SAUT,384
+> etat
+etat
+mode=NOMINAL temp=29.7 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=7708 impulsions
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=29.7 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=4 rejets=0
+config=CFG0 tachymetre=7708 impulsions
+rtt:~$ J,940301,SAUT,161
+J,1002201,CAN_ETAT,2
+J,1002201,CAN_ETAT,100
+J,1002201,MODE,516
+J,1002201,FAUTE,6
+J,1090801,SAUT,374
+J,1102501,CAN_ETAT,1
+J,1102501,CAN_ETAT,101
+J,1105701,CAN_ETAT,0
+J,1107501,MODE,1026
+J,1245651,SAUT,122
+> source sim
+source sim
+Source = SIM (A1)
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=29.9 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=32603 impulsions
+rtt:~$ J,1388001,MODE,515
+J,1388951,MODE,770
+> etat
+etat
+mode=NOMINAL temp=31.2 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=32655 impulsions
+rtt:~$ J,1416051,SAUT,441
+> etat
+etat
+mode=NOMINAL temp=31.2 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=32655 impulsions
+rtt:~$ J,1428951,MODE,515
+> etat
+etat
+mode=AVERTISSEMENT temp=46.4 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=32797 impulsions
+rtt:~$ J,1448051,MODE,770
+> source sim
+source sim
+Source = SIM (A1)
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=2.8 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=34252 impulsions
+rtt:~$ J,1462901,MODE,515
+J,1464451,MODE,770
+> etat
+etat
+mode=NOMINAL temp=21.9 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=34344 impulsions
+rtt:~$ J,1482601,MODE,515
+J,1483651,MODE,770
+> etat
+etat
+mode=NOMINAL temp=24.0 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=5 rejets=0
+config=CFG0 tachymetre=34395 impulsions
+rtt:~$ J,1492801,SAUT,326
+J,1492851,MODE,515
+J,1494951,FAUTE,1
+J,1494951,LATENCE_US,50049
+J,1494951,MODE,773
+J,1494951,FAUTE,1
+> etat
+etat
+mode=ETAT_SUR temp=69.4 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=1 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=34968 impulsions
+rtt:~$ J,1515501,SAUT,520
+J,1515551,SAUT,440
+J,1515601,SAUT,365
+J,1522951,REARMEMENT,0
+J,1522951,BOUTON_ARME,0
+J,1522951,MODE,1281
+J,1523751,BOUTON_ARME,1
+J,1524951,MODE,258
+> etat
+etat
+mode=NOMINAL temp=22.9 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=41157 impulsions
+rtt:~$ J,1546551,MODE,515
+J,1547651,MODE,770
+> etat
+etat
+mode=NOMINAL temp=24.3 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=41224 impulsions
+rtt:~$ J,1553801,MODE,515
+J,1554901,MODE,770
+> etat
+etat
+mode=NOMINAL temp=26.0 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=41288 impulsions
+rtt:~$ J,1560451,SAUT,350
+J,1560501,SAUT,393
+J,1560601,MODE,515
+> etat
+etat
+mode=AVERTISSEMENT temp=39.9 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=41487 impulsions
+> etat
+rtt:~$ etat
+mode=AVERTISSEMENT temp=41.1 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=42451 impulsions
+> etat
+rtt:~$ etat
+mode=AVERTISSEMENT temp=8.8 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43338 impulsions
+rtt:~$ J,1581651,MODE,770
+J,1585751,MODE,515
+J,1587151,MODE,770
+> etat
+etat
+mode=NOMINAL temp=17.6 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43653 impulsions
+rtt:~$ J,1591901,MODE,515
+J,1593551,MODE,770
+> etat
+etat
+mode=NOMINAL temp=30.2 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43783 impulsions
+rtt:~$ J,1651751,SAUT,408
+J,1715201,SAUT,374
+> etat
+etat
+mode=NOMINAL temp=30.5 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43783 impulsions
+rtt:~$ J,1819301,MODE,515
+J,1820451,MODE,770
+> etat
+etat
+mode=NOMINAL temp=35.1 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43840 impulsions
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=35.2 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43840 impulsions
+rtt:~$ J,1840001,MODE,515
+> etat
+etat
+mode=AVERTISSEMENT temp=38.0 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=43981 impulsions
+> etat
+rtt:~$ etat
+mode=AVERTISSEMENT temp=37.8 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=45862 impulsions
+> etat
+rtt:~$ etat
+mode=AVERTISSEMENT temp=30.8 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=47111 impulsions
+rtt:~$ J,1878151,MODE,770
+J,1882501,SAUT,440
+> etat
+etat
+mode=NOMINAL temp=31.0 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=47384 impulsions
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=30.8 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=47384 impulsions
+rtt:~$ J,1935551,MODE,515
+J,1936651,MODE,770
+> etat
+etat
+mode=NOMINAL temp=33.1 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=47451 impulsions
+rtt:~$ J,1951501,MODE,515
+> etat
+etat
+mode=AVERTISSEMENT temp=47.3 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=48681 impulsions
+> etat
+rtt:~$ etat
+mode=AVERTISSEMENT temp=48.5 C qualite=0 source=SIM(A1) ventil=50% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=7 rejets=0
+config=CFG0 tachymetre=49211 impulsions
+rtt:~$ J,1980351,FAUTE,1
+J,1980351,LATENCE_US,50050
+J,1980351,MODE,773
+J,1980351,FAUTE,1
+> etat
+etat
+mode=ETAT_SUR temp=60.3 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=1 can_perdu=0 linux_absent=1 echeances=0 fautes=9 rejets=0
+config=CFG0 tachymetre=51568 impulsions
+> etat
+rtt:~$ etat
+mode=ETAT_SUR temp=7.2 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=1 can_perdu=0 linux_absent=1 echeances=0 fautes=9 rejets=0
+config=CFG0 tachymetre=55458 impulsions
+> etat
+rtt:~$ etat
+mode=ETAT_SUR temp=35.2 C qualite=0 source=SIM(A1) ventil=100% porte=fermee
+verrou=1 can_perdu=0 linux_absent=1 echeances=0 fautes=9 rejets=0
+config=CFG0 tachymetre=56945 impulsions
+rtt:~$ J,2009851,SAUT,466
+J,2018201,REARMEMENT,0
+J,2018201,BOUTON_ARME,0
+J,2018201,MODE,1281
+J,2019101,BOUTON_ARME,1
+J,2020201,MODE,258
+> etat
+etat
+mode=NOMINAL temp=33.7 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=9 rejets=0
+config=CFG0 tachymetre=59941 impulsions

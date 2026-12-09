@@ -15,6 +15,8 @@ Carte Arduino UNO Q (STM32U585), Zephyr v4.5.0-rc3, poste du laboratoire. Tempé
 | `photos/controle_nominal_A2_photo.jpg` | Écran : +Width moyenne 1,90 µs (N = 492) |
 | `photos/montage_vue_ensemble.jpg` | Montage complet de la séance |
 | `photos/montage_test_multimetre_point_A_0V8016.jpg` | Multimètre : 0,8016 V au point A (30,2 °C) |
+| `console_A_CFG0_2026-12-03.txt` | Séance du 3 décembre, CAN à deux nœuds : perte et retour du CAN, porte, seuils, ÉTAT SÛR, réarmement, 16 LATENCE_US |
+| `../can/noeud_B_projet/console_B_2026-12-03.txt` | Nœud B, même séance : alarmes 0x080 reçues |
 
 Reproduire les tableaux du rapport (depuis `tests/analyse`) :
 ```

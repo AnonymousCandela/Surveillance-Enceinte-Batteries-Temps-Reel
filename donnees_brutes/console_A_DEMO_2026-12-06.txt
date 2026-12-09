@@ -1,0 +1,32 @@
+# Console RTT ouverte le 2026-12-06T15:06:10
+J,4314601,SAUT,187
+J,4400551,SAUT,508
+J,4435601,MODE,515
+J,4435801,MODE,770
+J,4486101,SAUT,189
+J,4578451,SAUT,390
+*** Booting Zephyr OS build v4.5.0-6191-gc22f7f2ba5f1 ***
+
+GEN1483 - Variante 1 - configuration CFG0
+Cause du redemarrage : 0x00000001
+Taches demarrees. Tapez 'help' pour les commandes.
+J,1,CAUSE_RESET,1
+J,1,DEMARRAGE,0
+J,1,MODE,1
+J,1,CAN_ETAT,100
+
+rtt:~$ J,101,CAN_ETAT,101
+J,2001,MODE,258
+> source sim
+source sim
+Source = SIM (A1)
+> etat
+rtt:~$ etat
+mode=NOMINAL temp=34.1 C qualite=0 source=SIM(A1) ventil=0% porte=fermee
+verrou=0 can_perdu=0 linux_absent=1 echeances=0 fautes=0 rejets=0
+config=CFG0 tachymetre=354 impulsions
+rtt:~$ J,385551,SAUT,210
+J,400151,SAUT,168
+J,432601,SAUT,489
+J,495151,SAUT,591
+J,569301,SAUT,522

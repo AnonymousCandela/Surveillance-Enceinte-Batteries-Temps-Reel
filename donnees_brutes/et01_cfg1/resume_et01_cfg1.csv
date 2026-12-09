@@ -1,0 +1,2 @@
+configuration,methode,base_temps_us_div,retard_ms,periode_min_ms,periode_max_ms,periode_milieu_ms,gigue_us,limite_moyenne_ms,limite_gigue_ms,verdict,duree_persistance_min_s,periodes_min
+CFG-1 (charge 50 %: 25 ms toutes les 50 ms),persistance infinie DSO-X 2022A + curseurs X1/X2 sur A2 (et01_cfg1.png),20,50.01,50.0042,50.0534,50.0288,49.2,50 +/- 0.5,2,conforme,240,4800

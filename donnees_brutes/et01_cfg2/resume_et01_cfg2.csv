@@ -1,0 +1,2 @@
+configuration,methode,base_temps_us_div,retard_ms,periode_min_ms,periode_max_ms,periode_milieu_ms,gigue_us,limite_moyenne_ms,limite_gigue_ms,verdict,duree_persistance_min_s,periodes_min
+CFG-2 (trafic 0x300 1 ms),persistance infinie DSO-X 2022A + curseurs X1/X2 sur A2 (et01_cfg2.png),20,50.01,49.9922,50.0618,50.0270,69.6,50 +/- 0.5,2,conforme,197,3900

@@ -1,0 +1,7 @@
+grandeur,configuration,N,min_ms,moyenne_ms,max_ms,gigue_crete_a_crete_ms,consigne,ecart_a_la_consigne,echeances_manquees,instrument
+ET-01 periode T_CONTROLE (A2),CFG-0,343,50.000,50.032,50.064,0.064,50 ms (+/- 0.5),+0.032 ms (moyenne - 50),0 (0 %),DSOX1202A statistiques
+ET-01 periode T_CONTROLE (A2),CFG-1,>=4800,50.004,50.029 (milieu min/max),50.053,0.049,50 ms (+/- 0.5),+0.029 ms,0 sur ~76400 periodes (0 %),DSO-X 2022A persistance + curseurs
+ET-01 periode T_CONTROLE (A2),CFG-2,>=3900,49.992,50.027 (milieu min/max),50.062,0.070,50 ms (+/- 0.5),+0.027 ms,0 (0 %),DSO-X 2022A persistance + curseurs
+ET-03 latence A1 -> sortie,CFG-0 (D6),20,58.2,87.6,129.3,71.1,<= 200 ms,marge 70.7 ms (200 - max),0 (0 %),DSO-X 2022A retard 1->2
+ET-03 latence A1 -> sortie,CFG-1 (D11),20,52.1,74.2,124.6,72.5,<= 200 ms,marge 75.4 ms,0 sur ~76400 periodes (0 %),DSO-X 2022A retard 1->2
+ET-03 latence A1 -> sortie,CFG-2 (D11),20,57.2,79.9,101.2,44.0,<= 200 ms,marge 98.8 ms,0 (0 %),DSO-X 2022A retard 1->2
