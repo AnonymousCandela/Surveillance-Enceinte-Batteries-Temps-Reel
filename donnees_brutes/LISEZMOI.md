@@ -15,6 +15,9 @@ Carte Arduino UNO Q (STM32U585), Zephyr v4.5.0-rc3, poste du laboratoire. Tempé
 | `photos/controle_nominal_A2_photo.jpg` | Écran : +Width moyenne 1,90 µs (N = 492) |
 | `photos/montage_vue_ensemble.jpg` | Montage complet de la séance |
 | `photos/montage_test_multimetre_point_A_0V8016.jpg` | Multimètre : 0,8016 V au point A (30,2 °C) |
+| `photos/montage_final_vue_dessus.jpg` | Montage final : les deux UNO Q reliés en CAN |
+| `photos/montage_final_oscillo_ET03_83ms.jpg` | Montage final, oscilloscope : retard ET-03 de 83,312 ms |
+| `photos/montage_final_multimetre_A1_0V7997.jpg` | Montage final, multimètre : 0,7997 V sur A1 (≈ 30 °C) |
 | `console_A_CFG0_2026-12-03.txt` | Séance du 3 décembre, CAN à deux nœuds : perte et retour du CAN, porte, seuils, ÉTAT SÛR, réarmement, 16 LATENCE_US |
 | `../can/noeud_B_projet/console_B_2026-12-03.txt` | Nœud B, même séance : alarmes 0x080 reçues |
 
