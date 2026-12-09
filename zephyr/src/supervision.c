@@ -134,8 +134,8 @@ static int cmd_etat(const struct shell *sh, size_t argc, char **argv)
 		    (int)atomic_get(&verrou_securite), (int)atomic_get(&can_perdu),
 		    (int)atomic_get(&linux_absent), e.echeances_manquees, e.fautes,
 		    (int)atomic_get(&cmd_rejetees));
-	shell_print(sh, "config=%s tachymetre=%d impulsions", config_nom(),
-		    (int)atomic_get(&tach_impulsions));
+	shell_print(sh, "config=%s tachymetre=%d impulsions vitesse=%u tr/min", config_nom(),
+		    (int)atomic_get(&tach_impulsions), tach_hz * 30U);
 	return 0;
 }
 

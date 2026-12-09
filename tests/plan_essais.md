@@ -30,10 +30,10 @@
 | Scénario | Exigences | Essai | Résultat obtenu | Verdict |
 |----------|-----------|-------|-----------------|---------|
 | **S1** Nominal + ET-03 (CFG-0) | EF-01, EF-03, EF-04, EF-05, ET-01 à ET-04, ES-08 | 5 démarrages ; seuils 39/40/41 et 54/55/56 °C ; 20 échelons 30 → 68 °C | AUTOTEST 2 s puis NOMINAL ; ET-03 : 54,3 à 100,2 ms (moy. 78,2) | **Conforme** pour ET-03 (20 essais) ; période d'acquisition à re-mesurer |
-| **S2** Surcharge CPU (CFG-1) | ET-02, ET-03, ET-06, ET-08 | `mesures dump` après 60 s ; 20 latences ET-03 | J3 : RTA mesurée, U = 50,5 %, toutes les tâches OK | RTA conforme ; latences **non démontrées** |
+| **S2** Surcharge CPU (CFG-1) | ET-02, ET-03, ET-06, ET-08 | `mesures dump` après 60 s ; 20 latences ET-03 | J3 : RTA mesurée, U = 50,5 %, toutes les tâches OK | RTA conforme ; ET-03 CFG-1 **conforme** (déc. : max 124,6 ms) |
 | **S3** Inversion de priorité | IPC, ET-02 | 5 conflits par version (`k_sem` puis `k_mutex`) | 15,96 ms sans héritage → 0,019 ms avec | **Conforme** |
 | **S4** Défaillance capteur | EF-02, ES-01, ES-02 | 20 retraits du fil ; 20 pics isolés | J3 : 64 passages en DÉGRADÉ ; retour ≥ 5,35 s | **Conforme** (J3) ; série J4 prévue |
-| **S5** Communication / supervision (CFG-2) | EF-06 à EF-08, ES-03, ES-05 à ES-07 | 50 trames ; 25 commandes invalides ; 20 alarmes sous trafic ; perte 0x600 ; Linux arrêté | Non réalisé (matériel CAN absent) | **Non démontré** |
+| **S5** Communication / supervision (CFG-2) | EF-06 à EF-08, ES-03, ES-05 à ES-07 | 50 trames ; 25 commandes invalides ; 20 alarmes sous trafic ; perte 0x600 ; Linux arrêté | Bus réel à deux nœuds (déc.) : 0x080 reçues, commandes acceptées / rejetées, perte du CAN ; ET-03 CFG-2 max 101,2 ms | ET-03 CFG-2 **conforme** ; reste du S5 à chiffrer |
 | **S6** Blocage logiciel et réarmement | ES-02, ES-04, ES-09 | a) blocage de T_CONTROLE / T_ACQUISITION ; b) 10 réarmements ; c) arrêt juste après réarmement | b) 17 réarmements, 0 arrêt parasite ; c) aucun arrêt bouton tenu | S6-b **Conforme** ; S6-a (watchdog) prévu |
 
 ## Fautes injectées et reprise

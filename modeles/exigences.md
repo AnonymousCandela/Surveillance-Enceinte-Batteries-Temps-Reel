@@ -12,17 +12,17 @@ Version de référence : Jalon 2. Les statuts viennent du bilan du Jalon 4.
 | EF-03 | Commander le ventilateur (0 / 50 / 100 %) et la DEL d'état | Test fonctionnel mesuré | Rapport cyclique conforme au mode | **Validé** (PWM 50 Hz) |
 | EF-04 | Gérer les modes Initialisation, Autotest, Nominal, Avertissement, Dégradé, État sûr, Maintenance | Revue de la machine à états + tests | Chaque transition couverte par ≥ 1 scénario | Validé pour les transitions observées (T10–T11 prévues) |
 | EF-05 | Journaliser les événements horodatés | Journal console | Fichiers `console_*.txt` | Mesuré |
-| EF-06 | Émettre l'état (0x180) et les mesures (0x200) toutes les 100 ms | Trace du second nœud CAN | 100 ± 5 ms | Non démontré (matériel CAN) |
-| EF-07 | Recevoir et valider les commandes CAN (0x100) | Commandes invalides injectées | 100 % des invalides rejetées | Boucle interne seulement |
+| EF-06 | Émettre l'état (0x180) et les mesures (0x200) toutes les 100 ms | Trace du second nœud CAN | 100 ± 5 ms | Bus réel en service (déc.) ; période à chiffrer |
+| EF-07 | Recevoir et valider les commandes CAN (0x100) | Commandes invalides injectées | 100 % des invalides rejetées | Bus réel (déc.) : `COMMANDE_OK` et `COMMANDE_REJETEE` observés ; bilan à compléter |
 | EF-08 | Fonctionner sans Linux ni CAN | Scénario S5 | Protection inchangée | Non démontré |
 
 ## Exigences temporelles (ET)
 
 | ID | Exigence | Méthode | Critère | Statut (J4) |
 |----|----------|---------|---------|-------------|
-| ET-01 / ET-04 | Acquisition toutes les 50 ms | Marqueur GPIO à l'oscilloscope (N = 50) | Moyenne 50 ± 0,5 ms, gigue ≤ 2 ms | Non démontré (prévu) |
+| ET-01 / ET-04 | Acquisition toutes les 50 ms | Marqueur GPIO à l'oscilloscope (N = 50) | Moyenne 50 ± 0,5 ms, gigue ≤ 2 ms | **Validé** (déc.) : 50,03 ms, gigue ≤ 0,07 ms en CFG-0/1/2 |
 | ET-02 / ET-06 | Aucune échéance manquée | Mesures `dump` (CFG-0 / CFG-1) | R ≤ D | Mesuré (J3) : 0 dépassement |
-| **ET-03** | **Latence détection → ventilateur 100 % ≤ 200 ms** | Oscilloscope A1 → D6, N = 20 par configuration | max(L) ≤ 200 ms | **Validé en CFG-0** : 54,3 à 100,2 ms |
+| **ET-03** | **Latence détection → ventilateur 100 % ≤ 200 ms** | Oscilloscope A1 → D6, N = 20 par configuration | max(L) ≤ 200 ms | **Validé en CFG-0, CFG-1 et CFG-2** (déc.) : max 129,3 / 124,6 / 101,2 ms, 0 dépassement |
 | ET-05 | Période des trames CAN 0x180 / 0x200 | Trace CAN | 100 ± 5 ms | Non démontré |
 
 ## Exigences de sûreté (ES)

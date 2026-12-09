@@ -97,6 +97,7 @@ extern atomic_t det_crit_valide;      /* 1 = cyc_det_crit contient l'instant de 
 extern volatile uint32_t cyc_det_crit; /* compteur de cycles a la 1re mesure >= 55 C (ET-03 interne) */
 extern atomic_t vie_acq, vie_ctl, vie_cantx, vie_sup;   /* signes de vie */
 extern atomic_t tach_impulsions;      /* compteur du tachymetre (ISR) */
+extern uint32_t tach_hz;               /* vitesse mesuree, impulsions par seconde */
 extern atomic_t can_perdu;            /* 1 = perte CAN detectee */
 extern atomic_t linux_absent;         /* 1 = Linux silencieux */
 extern atomic_t src_sim;              /* 1 = source simulee A1 */

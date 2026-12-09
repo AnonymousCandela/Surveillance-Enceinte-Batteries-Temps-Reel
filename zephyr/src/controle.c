@@ -57,7 +57,7 @@ static bool relache_vu;                /* ETAT SUR : bouton vu relache depuis l'
 static uint32_t t_fan_lent;
 static uint32_t t_dernier_tach;
 static atomic_val_t tach_prec;
-static uint32_t tach_hz;
+uint32_t tach_hz;
 static uint8_t force_fan;
 static bool fin_maint;
 static uint8_t clignote_cpt;

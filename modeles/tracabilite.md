@@ -9,12 +9,12 @@
 | EF-03 commande 0 / 50 / 100 % | Actions des modes | `controle.c` `commande_mode()` ; `fan_appliquer()` | S1 | Journal + D6 à l'oscilloscope | Mesuré : 0 %, 50 % (PWM 50 Hz), 100 % |
 | EF-04 modes et transitions | T1–T11, priorité des gardes | `controle.c` `un_cycle()` | S1, S4, S6 | Codes `MODE` | 9 / 11 observées (T10–T11 prévues) |
 | EF-05 journal | — | `journal.c` | S1–S6 | `console_*.txt` | Mesuré |
-| EF-06 / ET-05 CAN 0x180 / 0x200 | — | `can_app.c` `t_can_tx()` | S1, S5 | Trace du second nœud (N = 50) | Non démontré (matériel CAN) |
+| EF-06 / ET-05 CAN 0x180 / 0x200 | — | `can_app.c` `t_can_tx()` | S1, S5 | `console_B_2026-12-0*.txt` | Bus réel en service ; période à chiffrer |
 | EF-07 / ES-05 / ES-06 commandes | T10, T11 ; règle de rejet | `can_app.c` `t_can_rx()`, codes 1 à 6 | S5 | `COMMANDE_OK` / `REJETEE` | Boucle interne seulement |
 | EF-08 / ES-03 sans Linux ni CAN | Obs. ET-03 sans CAN | Aucune dépendance (`securite.c`) | S5 | ET-03 avec Linux et CAN arrêtés | Non démontré |
-| ET-01 / ET-04 période 50 ms | Acq : y == 50 | `acquisition.c` (réveil absolu) | S1, S2 | Marqueur à l'oscilloscope, N = 50 | Non démontré |
+| ET-01 / ET-04 période 50 ms | Acq : y == 50 | `acquisition.c` (réveil absolu) | S1, S2 | `donnees_brutes/et01_cfg*/` | **Mesuré : 50,03 ms, gigue ≤ 0,07 ms (CFG-0/1/2)** |
 | ET-02 / ET-06 échéances | RTA | `mesures.c` ; `ECHEANCE_MANQUEE` | S1, S2 | dump CFG-0 / CFG-1 | Mesuré (J3) : 0 dépassement |
-| **ET-03 latence ≤ 200 ms** | `et03_latence.xml` Q1–Q4 | `acquisition.c` ; `controle.c` ; `securite.c` | S1, S2, S5 | CSV oscilloscope + `LATENCE_US` | **Mesuré CFG-0 : 54,3 à 100,2 ms, 0 dépassement** |
+| **ET-03 latence ≤ 200 ms** | `et03_latence.xml` Q1–Q4 | `acquisition.c` ; `controle.c` ; `securite.c` | S1, S2, S5 | `donnees_brutes/et03_cfg*/` + `LATENCE_US` | **Mesuré : 0 / 60 dépassement (max 129,3 ms, CFG-0/1/2)** |
 | ES-01 capteur absent / hors plage | T6 | `controle.c` `n_invalide` | S4 | `FAUTE,5` + `MODE,516` ≤ 100 ms | Mesuré (J3, 64 cas) |
 | ES-02 réaction graduée | T6 / T8 | `controle.c` | S4, S6 | Journal | Mesuré partiel (J3) |
 | ES-04 watchdog | T8 (cause 3) | `watchdog.c` (150 ms, IWDG 500 ms) | S6 | `FAUTE,3` ; `CAUSE_RESET` | Non démontré |

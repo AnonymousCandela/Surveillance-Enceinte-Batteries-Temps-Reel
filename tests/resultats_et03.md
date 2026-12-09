@@ -1,8 +1,28 @@
-# Résultats ET-03 – latence détection → protection (CFG-0)
+# Résultats ET-03 – latence détection → protection
 
-**Exigence** : du passage de la température au-dessus de 55 °C jusqu'à la commande du ventilateur à 100 %, en ≤ 200 ms.
+**Exigence** : du passage de la température au-dessus de 55 °C jusqu'à la sortie de protection, en ≤ 200 ms.
 
-## Montage de mesure
+## Campagne de décembre 2026 (CFG-0, CFG-1, CFG-2)
+
+Banc à deux UNO Q reliés en CAN, 20 essais par configuration, retard Voie 1 (A1) → Voie 2 mesuré à l'oscilloscope (Keysight DSO-X 2022A) et recalculé à partir de chaque trace CSV.
+
+| Configuration | Sortie mesurée | N | Min | Moyenne | Max | Gigue | Marge sur 200 ms | Dépassements |
+|---------------|----------------|---|-----|---------|-----|-------|------------------|--------------|
+| CFG-0 nominal | D6 (ventilateur) | 20 | 58,2 ms | 87,6 ms | 129,3 ms | 71,1 ms | 70,7 ms | **0** |
+| CFG-1 charge CPU 50 % | D11 (isolement) | 20 | 52,1 ms | 74,2 ms | 124,6 ms | 72,5 ms | 75,4 ms | **0** |
+| CFG-2 trafic CAN 0x300 / 1 ms | D11 (isolement) | 20 | 57,2 ms | 79,9 ms | 101,2 ms | 44,0 ms | 98,8 ms | **0** |
+
+**Verdict : conforme** dans les trois configurations (60 essais, aucun dépassement).
+
+Période d'acquisition (ET-01, marqueur A2) : moyenne 50,03 ms, gigue ≤ 0,07 ms en CFG-0 (343 périodes), CFG-1 (≥ 4 800) et CFG-2 (≥ 3 900), 0 échéance manquée.
+
+Fichiers : [`donnees_brutes/et03_cfg0/`](../donnees_brutes/et03_cfg0), [`et03_cfg1/`](../donnees_brutes/et03_cfg1), [`et03_cfg2/`](../donnees_brutes/et03_cfg2) (CSV + PNG par essai, `resume_*.csv`), [`et01_cfg*/`](../donnees_brutes) et la synthèse [`resultats_cahier.csv`](../donnees_brutes/resultats_cahier.csv).
+
+> Plusieurs essais de décembre dépassent la borne de 101 ms du modèle UPPAAL du Jalon 4 (max 129,3 ms en CFG-0) tout en restant sous l'exigence de 200 ms. L'écart avec le modèle reste à analyser (par exemple confirmations à 3 lectures).
+
+## Première campagne (Jalon 4, CFG-0)
+
+### Montage de mesure
 
 | Paramètre | Valeur |
 |-----------|--------|
@@ -13,7 +33,7 @@
 | Mesure interne | `LATENCE_US` : compteur de cycles (160 MHz, résolution 1 µs) entre la 1re lecture ≥ 55 °C et `fan_forcer_max()` |
 | Conditions | `build_nominal`, CFG-0, source simulée (A1) |
 
-## Résultats
+### Résultats
 
 | Essai | Retard (ms) | Essai | Retard (ms) |
 |-------|-------------|-------|-------------|
@@ -43,7 +63,7 @@ Les 20 essais ont une photo de l'écran ; 16 ont aussi une trace CSV (2 000 poin
 
 **Verdict : conforme** sur les 20 essais en CFG-0 (source simulée, échelon 30 → 68 °C). Restent à tester : CFG-1, CFG-2 et le capteur TMP36 réel.
 
-## Interprétation
+### Interprétation
 
 - **Latence interne ≈ 50,07 ms** : une période d'acquisition (confirmation à la 2e lecture) + 66 à 80 µs de traitement (ADC, T_CONTROLE, T_SECURITE).
 - **Latence externe 54 à 100 ms** : on y ajoute le délai entre le basculement et la lecture suivante (0 à 50 ms selon la phase). La moyenne de 78,2 ms est proche du milieu attendu (75 ms).
@@ -59,7 +79,7 @@ Le journal du J3 mesurait l'écart entre deux réveils de T_ACQUISITION (lecture
 
 Correction : tolérance portée à 3,0 °C (`SAUT_CONFIRM_X10 = 30` dans `config.h`). Un pic isolé reste rejeté. Les 20 essais seront refaits pour vérifier qu'aucune `LATENCE_US` ne dépasse 50,1 ms.
 
-## Fichiers bruts
+### Fichiers bruts
 
 - [`donnees_brutes/oscilloscope/jalon4_ET03/`](../donnees_brutes/oscilloscope/jalon4_ET03) : `et03_essaiXX.csv` (16 traces)
 - [`donnees_brutes/oscilloscope/et03_latences_affichees_cfg0.csv`](../donnees_brutes/oscilloscope/et03_latences_affichees_cfg0.csv) : les 20 retards affichés

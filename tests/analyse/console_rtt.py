@@ -19,6 +19,66 @@ import threading
 
 HOTE, PORT = "127.0.0.1", 9090
 
+# Traduction des lignes du journal "J,<ms>,<evenement>,<valeur>" en texte clair.
+# Seul l'affichage est traduit : le fichier garde la ligne brute.
+MODES = ["INIT", "AUTOTEST", "NOMINAL", "AVERTISSEMENT", "DEGRADE", "ETAT SUR", "MAINTENANCE"]
+FAUTES = {1: "temperature critique", 2: "arret manuel (bouton)", 3: "watchdog",
+          4: "ventilateur inefficace (tachymetre)", 5: "capteur hors plage",
+          6: "CAN perdu", 7: "periodes manquees", 8: "Linux absent"}
+TACHES = ["T_ACQUISITION", "T_CONTROLE", "T_CAN_TX", "T_SUPERVISION"]
+REJETS = {1: "longueur incorrecte", 2: "type inconnu", 3: "valeur hors plage",
+          4: "interdite dans ce mode", 5: "commande perimee", 6: "sequence incoherente"}
+ETATS_CAN = {0: "error-active", 1: "error-warning", 2: "error-passive", 3: "bus-off",
+             100: "CAN PERDU", 101: "CAN retrouve"}
+
+
+def mode(n):
+    return MODES[n] if 0 <= n < len(MODES) else str(n)
+
+
+def traduire(ligne):
+    p = ligne.split(",")
+    if len(p) != 4 or p[0] != "J":
+        return ""
+    evt = p[2]
+    try:
+        v = int(p[3])
+    except ValueError:
+        return ""
+    if evt == "MODE":
+        return f"{mode(v >> 8)} -> {mode(v & 0xFF)}"
+    if evt == "FAUTE":
+        if v >= 300:
+            return f"tache {TACHES[v - 300] if v - 300 < len(TACHES) else v} sans signe de vie"
+        if v >= 100:
+            return "verrou non obtenu a temps"
+        return FAUTES.get(v, "")
+    if evt == "LATENCE_US":
+        return f"reaction a la surchauffe en {v / 1000:.2f} ms"
+    if evt == "SAUT":
+        return f"lecture {v / 10:.1f} C mise de cote (saut > 5 C)"
+    if evt == "CAN_ETAT":
+        return ETATS_CAN.get(v, "")
+    if evt == "COMMANDE_OK":
+        return f"commande acceptee : type {v >> 8}, valeur {v & 0xFF}"
+    if evt == "COMMANDE_REJETEE":
+        if v >= 200:
+            return f"commande type {v - 200} refusee dans ce mode"
+        return REJETS.get(v, "")
+    if evt == "PORTE":
+        return "porte ouverte" if v else "porte fermee"
+    if evt == "REARMEMENT":
+        return "rearmement demande"
+    if evt == "BOUTON_ARME":
+        return "bouton relache" if v else "bouton appuye"
+    if evt == "LINUX":
+        return "Linux present" if v else "LINUX ABSENT"
+    if evt == "CAUSE_RESET":
+        return "redemarrage par WATCHDOG" if v & 0x10 else "redemarrage normal"
+    if evt == "ECHEANCE_MANQUEE":
+        return "ECHEANCE MANQUEE"
+    return ""
+
 
 def lecteur(s, fichier):
     tampon = ""
@@ -35,7 +95,8 @@ def lecteur(s, fichier):
         while "\n" in tampon:
             ligne, tampon = tampon.split("\n", 1)
             ligne = ligne.rstrip("\r")
-            print(ligne)
+            texte_clair = traduire(ligne)
+            print(f"{ligne:<28}  <- {texte_clair}" if texte_clair else ligne)
             fichier.write(ligne + "\n")
             fichier.flush()
 

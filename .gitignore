@@ -16,3 +16,5 @@ Thumbs.db
 *.pem
 *.key
 .env
+# Numéros de série des cartes (local)
+cartes.txt

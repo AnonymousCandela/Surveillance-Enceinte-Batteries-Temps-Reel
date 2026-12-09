@@ -22,6 +22,33 @@ import threading
 
 HOTE = "127.0.0.1"
 
+# Explications ajoutees a l'affichage (le fichier garde la ligne brute).
+CAUSES = {1: "temperature critique", 2: "arret manuel (bouton)", 3: "watchdog"}
+COMMANDES = {1: "forcer le ventilateur a {v} %", 3: "maintenance : {e}"}
+
+
+def expliquer(ligne):
+    if ligne.startswith("ALARME 0x080"):
+        try:
+            c = int(ligne.split("cause=")[1].split()[0])
+        except (IndexError, ValueError):
+            return ""
+        return "alarme recue : " + CAUSES.get(c, f"cause {c}")
+    if ligne.startswith("0x100 envoyee"):
+        try:
+            champs = dict(x.split("=") for x in ligne.split(":")[1].split())
+            t, v = int(champs["type"]), int(champs["valeur"])
+        except (IndexError, KeyError, ValueError):
+            return ""
+        if t == 1:
+            return COMMANDES[1].format(v=v)
+        if t == 3:
+            return COMMANDES[3].format(e="entrer" if v else "sortir")
+        return f"type {t} inconnu (doit etre rejete)"
+    if ligne.startswith("Recues"):
+        return "bilan des trames recues de A"
+    return ""
+
 
 def lecteur(s, fichier):
     tampon = ""
@@ -38,7 +65,8 @@ def lecteur(s, fichier):
         while "\n" in tampon:
             ligne, tampon = tampon.split("\n", 1)
             ligne = ligne.rstrip("\r")
-            print(ligne)
+            explication = expliquer(ligne)
+            print(f"{ligne}   <- {explication}" if explication else ligne)
             fichier.write(ligne + "\n")
             fichier.flush()
 

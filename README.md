@@ -11,23 +11,24 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 | **Léa Durrice Tahoc Wokam** ([@AnonymousCandela](https://github.com/AnonymousCandela)) | Domaine temps réel STM32U585 / Zephyr, modèle de tâches et ordonnançabilité, IPC, stratégie de mesure ET-03, automate temporisé et requêtes, plan d’essais, traçabilité |
 | **Armel Tigue Fopa** | Architecture MCU–Linux et broches, plan CAN, supervision Linux, correction du réarmement, interface de commande du ventilateur, scénarios de faute, procédure de démonstration |
 
-> **Statut : en cours.** Jalons 1 à 4 remis ; version actuelle du code et des données (pas la version finale) ; démonstration le 8 décembre 2026. Le code du CAN réel (deux UNO Q + transceivers CAN Pal) et la supervision Linux sont prêts ; leurs essais sur le banc restent à faire.
+> **Statut : en cours.** Jalons 1 à 4 remis ; projet présenté le 8 décembre 2026. Campagne de mesures du 3 au 6 décembre sur le banc à deux UNO Q reliés en CAN (version actuelle, pas la version finale).
 
 ## Résultats à ce jour
 
 | Ce qui est vérifié | Résultat | Conditions |
 |--------------------|----------|------------|
-| **ET-03** : surchauffe → ventilateur à 100 % en ≤ 200 ms | **54,3 à 100,2 ms**, moyenne 78,2 ms, **0 / 20 dépassement** | Oscilloscope, CFG-0, température simulée |
-| Latence interne (résolution 1 µs) | 50,07 ms pour 31 / 33 confirmations | Explique les « 50 ms » du Jalon 3 |
-| Réarmement sûr (ES-09) | **17 réarmements, 0 arrêt parasite** | Bouton KY-004, après correction du Jalon 3 |
+| **ET-03** : surchauffe → protection en ≤ 200 ms | **CFG-0 : 58,2 à 129,3 ms** (moy. 87,6) · **CFG-1 : 52,1 à 124,6 ms** (moy. 74,2) · **CFG-2 : 57,2 à 101,2 ms** (moy. 79,9) — **0 / 60 dépassement** | Oscilloscope, 20 essais par configuration (déc. 2026) |
+| **ET-01** : période d’acquisition 50 ± 0,5 ms, gigue ≤ 2 ms | Moyenne **50,03 ms**, gigue **≤ 0,07 ms**, 0 échéance manquée | CFG-0 (343 périodes), CFG-1 (≥ 4 800), CFG-2 (≥ 3 900) |
+| ET-03, première campagne (Jalon 4) | 54,3 à 100,2 ms, 0 / 20 dépassement | CFG-0, ventilateur D6 |
+| CAN réel à deux nœuds | Alarmes 0x080 reçues par le nœud B, commandes 0x100 acceptées (`COMMANDE_OK`) ou rejetées, perte et retour du CAN journalisés | Consoles du 3 au 6 déc. (`donnees_brutes/`, `can/noeud_B_projet/`) |
+| Réarmement sûr (ES-09) | **17 réarmements, 0 arrêt parasite** | Bouton KY-004 (Jalon 4) |
 | Inversion de priorité (S3) | Blocage **15,96 ms → 0,019 ms** avec `k_mutex` (héritage) | 5 conflits par version |
-| Faute capteur (ES-01) | 64 passages en DÉGRADÉ détectés | Jalon 3 |
-| Ordonnançabilité | 0 échéance manquée, y compris sous 50,5 % de charge CPU | RTA mesurée (J3) |
+| Ordonnançabilité | 0 échéance manquée, y compris sous 50 % de charge CPU | RTA mesurée + ET-01 |
 | Automates temporisés (UPPAAL) | 15 requêtes de sûreté / vivacité, confrontées aux mesures | `et03_latence.xml`, `rearmement.xml` |
 
-Détails : [`tests/resultats_et03.md`](tests/resultats_et03.md) · bilan par exigence : [`modeles/tracabilite.md`](modeles/tracabilite.md)
+Résumé chiffré : [`donnees_brutes/resultats_cahier.csv`](donnees_brutes/resultats_cahier.csv) · détails : [`tests/resultats_et03.md`](tests/resultats_et03.md) · bilan par exigence : [`modeles/tracabilite.md`](modeles/tracabilite.md)
 
-**Pas encore démontré** : essais CAN sur bus réel (S5), charge CPU et trafic CAN pour ET-03 (CFG-1 / CFG-2), capteur TMP36 réel, watchdog (S6-a).
+**Reste à faire** : bilan complet du scénario S5 (périodes des trames, latence de 0x080 sous trafic), essai du watchdog (S6-a), capteur TMP36 réel, vidéos.
 
 ## Variante 1 – Enceinte de stockage de batteries / armoire électronique industrielle
 
@@ -59,6 +60,7 @@ Petite armoire contenant des équipements électroniques ou des batteries **simu
 | [`can/noeud_B_projet/`](can/noeud_B_projet) | Programme Zephyr du second nœud (message de vie, commandes, réception) |
 | [`modeles/jalon4/`](modeles/jalon4) | Automates temporisés UPPAAL (`.xml`) et requêtes (`.q`) |
 | [`donnees_brutes/`](donnees_brutes) | Consoles RTT, dumps CSV, traces et photos d’oscilloscope |
+| [`presentation/`](presentation) | Présentation du 8 décembre et procédure du banc de démonstration |
 | [`rapport/`](rapport) | Rapport (version actuelle, en cours), jalons remis, figures |
 | [`tests/plan_essais.md`](tests/plan_essais.md) | Scénarios S1 à S6, critères, fautes injectées, démonstration |
 | [`tests/resultats_et03.md`](tests/resultats_et03.md) | Mesures de latence ET-03 |
@@ -72,7 +74,7 @@ Petite armoire contenant des équipements électroniques ou des batteries **simu
 | Source simulée / stimulus | Potentiomètre 10 kΩ ou interrupteur DPDT + diviseurs | A1 |
 | Contact de porte | Interrupteur à lame ou micro-interrupteur vers la masse | D2 |
 | Bouton d'arrêt / réarmement | Bouton-poussoir vers la masse | D3 |
-| Ventilateur | Delta ASB0305HA 5 V 0,2 A (3 fils), transistor NPN KSP2222A (base 470 Ω, tirage 2,2 kΩ côté D6 vers 3,3 V), diode 1N5818 | D6 (PWM 50 Hz), D7 (fil de vitesse, non branché pour l’instant) |
+| Ventilateur | Delta ASB0305HA 5 V 0,2 A (3 fils), transistor NPN KSP2222A (base 470 Ω, tirage 2,2 kΩ côté D6 vers 3,3 V), diode 1N5818 | D6 (PWM 50 Hz), D7 (fil de vitesse, tirage 10 kΩ vers 3,3 V) |
 | DEL | Verte, jaune, rouge, bleue (isolement) + 330 Ω | D8, D9, D10, D11 |
 | Marqueurs de mesure | Sondes d'oscilloscope | D12, D13, A2, A3 |
 | Console | Câble USB-C (RTT) | aucune broche |
@@ -151,7 +153,7 @@ Faute gérable → DÉGRADÉ (100 %). Faute critique → ÉTAT SÛR (100 %, verr
 
 1. Mise sous tension : le ventilateur tourne, l'AUTOTEST dure 2 s, puis NOMINAL (DEL verte).
 2. Potentiomètre vers 45 °C : AVERTISSEMENT (DEL jaune, ventilateur à 50 %).
-3. Inverseur sur « 68 °C » : ÉTAT SÛR en 100 ms au plus (mesure ET-03 à l'oscilloscope).
+3. Inverseur sur « 68 °C » : ÉTAT SÛR en 200 ms au plus (mesure ET-03 à l'oscilloscope).
 4. Réarmement : relâcher, nouvel appui de 3 s, retour en NOMINAL.
 5. Faute capteur (fil retiré) : DÉGRADÉ, puis retour automatique.
 6. Blocage d'une tâche (`bloquer ctl`) : le watchdog met le système en ÉTAT SÛR.
@@ -179,4 +181,4 @@ Faute gérable → DÉGRADÉ (100 %). Faute critique → ÉTAT SÛR (100 %, verr
 | Jalon 2 – Architecture et modèle de tâches | 2026-10-27 | Architecture MCU–Linux, broches, 8 tâches, RTA, IPC, plan CAN | ✅ Remis |
 | Jalon 3 – Modèle comportemental | 2026-11-17 | Machine à états, séquence critique, premières mesures sur la carte | ✅ Remis |
 | Jalon 4 – Vérification et validation | 2026-11-24 | Automates temporisés, traçabilité, S1–S6, ET-03 à l’oscilloscope, réarmement corrigé | ✅ Remis |
-| Présentation / démonstration | 2026-12-08 | Défense du système et des preuves | ⏳ À venir |
+| Présentation / démonstration | 2026-12-08 | Défense du système et des preuves | ✅ Présenté |
