@@ -60,6 +60,22 @@ Petite armoire contenant des équipements électroniques ou des batteries **simu
 
 > La fonction de sécurité ne dépend jamais de Linux.
 
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph NA["Nœud A · Arduino UNO Q"]
+        subgraph MCU["STM32U585 · Zephyr : chaîne de sécurité"]
+            ACQ["Acquisition 50 ms<br/>température · porte"] --> VAL["Validation<br/>filtrage"] --> DEC["Décision<br/>machine à états"] --> ACT["Ventilateur PWM · DEL<br/>isolement · alarme"]
+            WD["Watchdog"] -.-> DEC
+        end
+        LNX["QRB2210 · Linux<br/>journal · interface · statistiques"]
+        MCU <-.->|"lien non bloquant, sans rôle de sécurité"| LNX
+    end
+    BTN["Bouton arrêt / réarmement"] --> DEC
+    MCU <-->|"CAN : alarmes 0x080 · commandes 0x100"| NB["Nœud B · Arduino UNO Q<br/>supervision"]
+```
+
 **Modes** : AUTOTEST → NOMINAL (ventilateur 0 %) → AVERTISSEMENT à 40 °C (50 %) → ÉTAT SÛR à 55 °C confirmé (100 % + isolement, réarmement local seulement). Une faute capteur, CAN ou de période mène au mode DÉGRADÉ (100 %). Voir [`modeles/machine_etats.md`](modeles/machine_etats.md).
 
 ## Documentation
