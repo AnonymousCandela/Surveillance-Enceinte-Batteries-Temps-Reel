@@ -76,6 +76,28 @@ flowchart LR
     MCU <-->|"CAN : alarmes 0x080 · commandes 0x100"| NB["Nœud B · Arduino UNO Q<br/>supervision"]
 ```
 
+### Machine à états
+
+```mermaid
+stateDiagram-v2
+    state "ÉTAT SÛR" as ETAT_SUR
+    state "DÉGRADÉ" as DEGRADE
+    [*] --> INITIALISATION
+    INITIALISATION --> AUTOTEST
+    AUTOTEST --> NOMINAL : 2 s, ventilateur 100 %
+    NOMINAL --> AVERTISSEMENT : T ≥ 40 °C, pente ou porte ouverte > 30 s
+    AVERTISSEMENT --> NOMINAL : T < 37 °C pendant 5 s
+    NOMINAL --> DEGRADE : faute gérable
+    AVERTISSEMENT --> DEGRADE : faute capteur
+    DEGRADE --> NOMINAL : 5 s sans faute
+    NOMINAL --> ETAT_SUR : faute critique ou arrêt manuel
+    AVERTISSEMENT --> ETAT_SUR : T ≥ 55 °C confirmée ou arrêt manuel
+    DEGRADE --> ETAT_SUR : faute critique ou arrêt manuel
+    ETAT_SUR --> AUTOTEST : réarmement local seulement
+    NOMINAL --> MAINTENANCE : commande CAN validée
+    MAINTENANCE --> NOMINAL : commande CAN validée
+```
+
 **Modes** : AUTOTEST → NOMINAL (ventilateur 0 %) → AVERTISSEMENT à 40 °C (50 %) → ÉTAT SÛR à 55 °C confirmé (100 % + isolement, réarmement local seulement). Une faute capteur, CAN ou de période mène au mode DÉGRADÉ (100 %). Voir [`modeles/machine_etats.md`](modeles/machine_etats.md).
 
 ## Documentation
