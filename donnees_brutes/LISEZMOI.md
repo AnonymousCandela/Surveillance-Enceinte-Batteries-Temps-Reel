@@ -18,6 +18,10 @@ Carte Arduino UNO Q (STM32U585), Zephyr v4.5.0-rc3, poste du laboratoire. Tempé
 | `photos/montage_final_vue_dessus.jpg` | Montage final : les deux UNO Q reliés en CAN |
 | `photos/montage_final_oscillo_ET03_83ms.jpg` | Montage final, oscilloscope : retard ET-03 de 83,312 ms |
 | `photos/montage_final_multimetre_A1_0V7997.jpg` | Montage final, multimètre : 0,7997 V sur A1 (≈ 30 °C) |
+| `photos/montage_final_vue_ensemble.jpg` | Montage final : banc complet, enceinte fermée |
+| `photos/montage_final_enceinte_ouverte.jpg` | Montage final : enceinte ouverte, vue de dessus |
+| `photos/montage_final_interieur_enceinte.jpg` | Montage final : intérieur de l’enceinte imprimée en 3D |
+| `photos/montage_final_ventilateur.jpg` | Montage final : ventilateur fixé sur la paroi de l’enceinte |
 | `console_A_CFG0_2026-12-03.txt` | Séance du 3 décembre, CAN à deux nœuds : perte et retour du CAN, porte, seuils, ÉTAT SÛR, réarmement, 16 LATENCE_US |
 | `../can/noeud_B_projet/console_B_2026-12-03.txt` | Nœud B, même séance : alarmes 0x080 reçues |
 
