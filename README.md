@@ -4,6 +4,17 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 
 *Projet intégrateur – GEN1483 Systèmes en temps réel, UQO – Automne 2026*
 
+## English summary
+
+Distributed real-time system that monitors a battery enclosure or electronics cabinet (internal temperature, door opening) and puts it in a safe state when something goes wrong. An STM32U585 running Zephyr handles 50 ms acquisition, decisions, fan control, watchdog and CAN, and keeps protecting even if the Linux side (QRB2210: supervision, logging, interface) or the CAN bus fails. The final bench uses two Arduino UNO Q boards linked over CAN.
+
+Overheat → protection: 52 to 129 ms measured on an oscilloscope against a 200 ms requirement, 0 overruns in 60 trials.
+Timing: 50.03 ms average period with jitter ≤ 0.07 ms and no missed deadlines, even under 50 % CPU load.
+Priority inversion: blocking reduced from 15.96 ms to 0.019 ms with a priority-inheritance mutex.
+Formal verification: 15 safety/liveness queries on UPPAAL timed automata, checked against measurements.
+
+Team project (2 students), Real-Time Systems (GEN1483), Université du Québec en Outaouais, Fall 2026.
+
 ## Équipe
 
 | Membre | Contributions principales |
@@ -11,7 +22,6 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 | **Léa Durrice Tahoc Wokam** ([@AnonymousCandela](https://github.com/AnonymousCandela)) | Domaine temps réel STM32U585 / Zephyr, modèle de tâches et ordonnançabilité, IPC, stratégie de mesure ET-03, automate temporisé et requêtes, plan d’essais, traçabilité |
 | **Armel Tigue Fopa** | Architecture MCU–Linux et broches, plan CAN, supervision Linux, correction du réarmement, interface de commande du ventilateur, scénarios de faute, procédure de démonstration |
 
-> **Statut : ✅ terminé.** Jalons 1 à 4 remis ; projet présenté le 8 décembre 2026. Campagne de mesures du 3 au 6 décembre sur le banc final à deux UNO Q reliés en CAN. Seules les vidéos de démonstration restent à ajouter.
 
 ## Résultats
 
