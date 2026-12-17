@@ -38,7 +38,7 @@ Team project (2 students), Real-Time Systems (GEN1483), Université du Québec e
 
 Résumé chiffré : [`donnees_brutes/resultats_cahier.csv`](donnees_brutes/resultats_cahier.csv) · détails : [`tests/resultats_et03.md`](tests/resultats_et03.md) · bilan par exigence : [`modeles/tracabilite.md`](modeles/tracabilite.md)
 
-**Reste à faire** : vidéos de démonstration.
+**Reste à faire** : rapport final.
 
 ## Montage final
 
@@ -46,6 +46,10 @@ Résumé chiffré : [`donnees_brutes/resultats_cahier.csv`](donnees_brutes/resul
 |:---:|:---:|:---:|
 | ![Montage final vu de dessus](donnees_brutes/photos/montage_final_vue_dessus.jpg) | ![Oscilloscope : retard surchauffe → protection de 83,3 ms](donnees_brutes/photos/montage_final_oscillo_ET03_83ms.jpg) | ![Multimètre : 0,7997 V sur A1](donnees_brutes/photos/montage_final_multimetre_A1_0V7997.jpg) |
 | Les deux UNO Q reliés par le bus CAN (câble violet), DEL d’état, ventilateur et enceinte imprimée en 3D | Retard mesuré de **83,3 ms** entre la surchauffe et la protection (exigence ≤ 200 ms) | **0,7997 V** sur l’entrée A1, soit environ 30 °C |
+
+| Banc complet, enceinte fermée | Enceinte ouverte, vue de dessus | Intérieur de l’enceinte | Ventilateur monté sur l’enceinte |
+|:---:|:---:|:---:|:---:|
+| ![Banc complet, enceinte fermée](donnees_brutes/photos/montage_final_vue_ensemble.jpg) | ![Enceinte ouverte, vue de dessus](donnees_brutes/photos/montage_final_enceinte_ouverte.jpg) | ![Intérieur de l’enceinte imprimée en 3D](donnees_brutes/photos/montage_final_interieur_enceinte.jpg) | ![Ventilateur fixé sur la paroi de l’enceinte](donnees_brutes/photos/montage_final_ventilateur.jpg) |
 
 ## Variante 1 – Enceinte de stockage de batteries / armoire électronique industrielle
 
