@@ -1,53 +1,19 @@
-# Modèle de tâches et ordonnançabilité (Annexe B)
+# Modèle de tâches (version finale)
 
-Zephyr : un nombre de priorité plus petit signifie une priorité plus élevée. Toutes les tâches sont préemptibles. Pour les tâches sporadiques, T est l'intervalle minimal entre deux activations (imposé par le logiciel).
+Ordonnancement préemptif à priorité fixe (Zephyr), plus petit nombre = plus prioritaire. C = maximum mesuré sur la carte (compteur de cycles à 160 MHz, `donnees_brutes/dump_CFG0.csv`) ; ce n'est pas un WCET garanti.
 
-## Tâches
+| Tâche | Type | C max | T / Tmin | D | Prio. | Pile | Ressources / IPC | Réaction en cas de problème |
+|---|---|---|---|---|---|---|---|---|
+| T_SECURITE | Sporadique | 15 µs | Tmin 10 ms | 10 ms | 1 | 1024 o | `sem_securite` (limite 1), atomiques | Ventilateur 100 % verrouillé, isolement, alarme 0x080 |
+| T_WATCHDOG | Périodique | 2 µs | 100 ms | 100 ms | 2 | 768 o | Signes de vie, IWDG 500 ms | Tâche critique muette 150 ms → ÉTAT SÛR ; 1 s → redémarrage |
+| T_ACQUISITION | Périodique | 45 µs | 50 ms | 20 ms | 3 | 1024 o | `q_mesures` (écrit) | Mesure invalide → FAUTE,5 |
+| T_CONTROLE | Périodique | 13 µs | 50 ms | 30 ms | 4 | 1536 o | `q_mesures`, `q_cmd`, mutex `m_etat` | 3 mesures manquées → DÉGRADÉ |
+| T_CAN_RX | Sporadique | 8 µs | Tmin 20 ms | 20 ms | 5 | 1024 o | `q_can_rx`, `q_cmd` | Commande invalide rejetée (codes 1 à 6) |
+| T_CAN_TX | Périodique | 68 µs | 100 ms | 100 ms | 6 | 1024 o | `m_etat` (lecture) | Erreur TX comptée (0x400) |
+| T_SUPERVISION | Périodique | 35 µs | 1000 ms | 1000 ms | 8 | 1536 o | `m_etat`, UART | Linux muet 2 s → LINUX,0 |
+| T_JOURNAL | Apériodique | 91 µs | 100 ms | 500 ms | 9 | 1536 o | `q_journal` (32 messages) | File pleine : événement perdu compté |
+| T_CHARGE (CFG-1 seulement) | Périodique | 25,0 ms | 50 ms | 50 ms | 7 | 768 o | aucune | — |
 
-| Tâche | Type | C (ms) | T / Tmin (ms) | D (ms) | Prio | B (ms) | Pile (o) | IPC / ressource | Réaction au dépassement |
-|-------|------|--------|---------------|--------|------|--------|----------|-----------------|-------------------------|
-| T_SECURITE | S | 0,5 | 50 | 10 | 1 | 0 | 512 | `sem_securite` ; CAN async | Compteur + journal ; ventilateur maintenu ; ÉTAT SÛR |
-| T_WATCHDOG | P | 0,2 | 100 | 100 | 2 | 0 | 512 | Heartbeats ; WDT matériel | ÉTAT SÛR ou reset par watchdog |
-| T_ACQUISITION | P | 1,0 | 50 | 20 | 3 | 0 | 768 | `q_mesures` (écrit) ; ADC | Période manquée comptée ; 3 consécutives → DÉGRADÉ |
-| T_CONTROLE | P | 0,8 | 50 | 30 | 4 | 0,1 | 768 | `q_mesures` (lu) ; `m_etat` (écrit) | Dernière commande sûre maintenue |
-| T_CAN_RX | S | 0,4 | 20 | 20 | 5 | 0,1 | 640 | Callback CAN → `q_cmd` | Trame rejetée et comptée |
-| T_CAN_TX | P | 0,6 | 100 | 100 | 6 | 0,1 | 640 | `m_etat` (lu) ; `can_send` | Trame sautée et comptée |
-| T_SUPERVISION | P | 2,0 | 1000 | 1000 | 7 | 0 | 1024 | `m_etat` (lu) ; lien Linux | Cycle sauté et compté |
-| T_JOURNAL | A | 1,0 | 100 | 500 | 8 | 0 | 1024 | `q_journal` (lue) | Événements perdus comptés |
+Mutex `m_etat` : `k_mutex` de Zephyr (héritage de priorité), attente bornée à 5 ms (au-delà : FAUTE,100+tâche). Un seul verrou, donc aucun ordre d'acquisition n'est nécessaire.
 
-P = périodique, S = sporadique, A = apériodique. Une tâche de test `T_CHARGE` (boucle bornée, hors production) génère une charge CPU reproductible pour CFG-1.
-
-## Analyse d'ordonnançabilité
-
-Hypothèses : un cœur, ordonnancement préemptif à priorité fixe, instant critique, Tmin imposé pour les sporadiques. Les C du Jalon 2 sont des estimations de conception.
-
-- Facteur d'utilisation : U = Σ Cᵢ/Tᵢ = 0,086 (8,6 %)
-- Temps de réponse : Rᵢ = Cᵢ + Bᵢ + Σ⌈Rᵢ/Tⱼ⌉·Cⱼ (tâches plus prioritaires)
-
-| Tâche | C | B | Rᵢ | Dᵢ | Rᵢ ≤ Dᵢ |
-|-------|---|---|----|----|---------|
-| T_SECURITE | 0,5 | 0 | 0,5 | 10 | Oui |
-| T_WATCHDOG | 0,2 | 0 | 0,7 | 100 | Oui |
-| T_ACQUISITION | 1,0 | 0 | 1,7 | 20 | Oui |
-| T_CONTROLE | 0,8 | 0,1 | 2,6 | 30 | Oui |
-| T_CAN_RX | 0,4 | 0,1 | 3,0 | 20 | Oui |
-| T_CAN_TX | 0,6 | 0,1 | 3,6 | 100 | Oui |
-| T_SUPERVISION | 2,0 | 0 | 5,5 | 1000 | Oui |
-| T_JOURNAL | 1,0 | 0 | 6,5 | 500 | Oui |
-
-Même avec les C multipliés par 3, les tâches critiques (SÉCURITÉ, ACQUISITION, CONTRÔLE) restent sous leur échéance.
-
-**Sur la carte (Jalon 3)** : RTA mesurée en CFG-0 et en CFG-1 (charge, U = 50,5 %), aucune échéance manquée.
-
-## IPC et ressource partagée
-
-- Files de messages : `q_mesures` (T_ACQUISITION → T_CONTROLE), `q_cmd` (T_CAN_RX → T_CONTROLE), `q_journal`
-- Sémaphore `sem_securite` → T_SECURITE
-- Mutex unique `m_etat` (`k_mutex`, héritage de priorité) qui protège l'état / mode courant ; sections critiques courtes (copie de quelques octets, aucune opération bloquante). T_SECURITE et T_ACQUISITION n'utilisent jamais ce mutex.
-
-**Inversion de priorité (scénario S3)** : si T_SUPERVISION tient `m_etat` et qu'une tâche intermédiaire la préempte, T_CONTROLE peut attendre. Mesuré au Jalon 3, 5 conflits par version :
-
-| Version | Verrou | Blocage de T_CONTROLE |
-|---------|--------|-----------------------|
-| `build_s3_sans` | `k_sem` (sans héritage) | **15,96 ms** |
-| `build_s3` | `k_mutex` (héritage de priorité) | **0,019 ms** |
+Analyse des temps de réponse avec C et B mesurés : voir `tests/resultats/rta_CFG0.md` et `rta_CFG1.md` (toutes les tâches R ≤ D ; U ≈ 0,5 % en CFG-0, 50,5 % en CFG-1).

@@ -269,7 +269,7 @@ void t_can_tx(void *a, void *b, void *c)
 		if (++cycle >= 10) {
 			cycle = 0;
 			memset(d, 0, 8);
-			d[0] = 0;   /* charge CPU : a completer avec thread_analyzer si besoin */
+			d[0] = 0;   /* charge CPU : non transmise (octet laisse a 0) */
 			sys_put_le16((uint16_t)atomic_get(&cmd_rejetees), &d[2]);
 			sys_put_le16((uint16_t)atomic_get(&can_erreurs_tx), &d[4]);
 			d[6] = (uint8_t)atomic_get(&files_pleines);
