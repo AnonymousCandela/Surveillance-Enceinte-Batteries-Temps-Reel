@@ -221,15 +221,6 @@ Faute gérable → DÉGRADÉ (100 %). Faute critique → ÉTAT SÛR (100 %, verr
 | `modeles/` | Machine à états, séquence critique, chronogramme ; automates temporisés et requêtes (`jalon4/*.xml`, `*.q`) |
 | `tests/` | Console RTT (`console_rtt.py`), extraction des mesures (`extraire_dump.py`), statistiques et RTA (`stats.py`, `rta.py`), modèle de fiche de scénario |
 | `donnees_brutes/` | Console, CSV et photos de la séance (voir son LISEZMOI) |
-| `rapport/` | Rapport (version actuelle, en cours), jalons remis, figures |
-| `contributions/` | Journal des contributions et déclaration des outils numériques |
 
-## Jalons
 
-| Étape | Date | Contenu | Statut |
-|-------|------|---------|--------|
-| Jalon 1 – Planification et exigences | 2026-09-29 | Variante, exigences EF / ET / ES, stratégie de mesure, risques | ✅ Remis |
-| Jalon 2 – Architecture et modèle de tâches | 2026-10-27 | Architecture MCU–Linux, broches, 8 tâches, RTA, IPC, plan CAN | ✅ Remis |
-| Jalon 3 – Modèle comportemental | 2026-11-17 | Machine à états, séquence critique, premières mesures sur la carte | ✅ Remis |
-| Jalon 4 – Vérification et validation | 2026-11-24 | Automates temporisés, traçabilité, S1–S6, ET-03 à l’oscilloscope, réarmement corrigé | ✅ Remis |
-| Présentation / démonstration | 2026-12-08 | Défense du système et des preuves | ✅ Présenté |
+
