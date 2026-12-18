@@ -4,6 +4,8 @@ Système distribué temps réel qui surveille une enceinte de batteries (ou armo
 
 *Projet intégrateur – GEN1483 Systèmes en temps réel, UQO – Automne 2026*
 
+📄 **[Rapport final (PDF)](rapport/GEN1483_Projet_Rapport_TigueFopa_TahocWokam.pdf)** · **[Présentation du 8 décembre (PDF)](presentation/GEN1483_Projet_Presentation_TigueFopa_TahocWokam.pdf)**
+
 ## English summary
 
 Distributed real-time system that monitors a battery enclosure or electronics cabinet (internal temperature, door opening) and puts it in a safe state when something goes wrong. An STM32U585 running Zephyr handles 50 ms acquisition, decisions, fan control, watchdog and CAN, and keeps protecting even if the Linux side (QRB2210: supervision, logging, interface) or the CAN bus fails. The final bench uses two Arduino UNO Q boards linked over CAN.
@@ -30,7 +32,6 @@ Team project (2 students), Real-Time Systems (GEN1483), Université du Québec e
 
 Résumé chiffré : [`donnees_brutes/resultats_cahier.csv`](donnees_brutes/resultats_cahier.csv) · détails : [`tests/resultats_et03.md`](tests/resultats_et03.md) · bilan par exigence : [`modeles/tracabilite.md`](modeles/tracabilite.md)
 
-**Reste à faire** : rapport final.
 
 ## Montage final
 
@@ -58,41 +59,15 @@ Petite armoire contenant des équipements électroniques ou des batteries **simu
 
 ### Architecture
 
-```mermaid
-flowchart LR
-    subgraph NA["Nœud A · Arduino UNO Q"]
-        subgraph MCU["STM32U585 · Zephyr : chaîne de sécurité"]
-            ACQ["Acquisition 50 ms<br/>température · porte"] --> VAL["Validation<br/>filtrage"] --> DEC["Décision<br/>machine à états"] --> ACT["Ventilateur PWM · DEL<br/>isolement · alarme"]
-            WD["Watchdog"] -.-> DEC
-        end
-        LNX["QRB2210 · Linux<br/>journal · interface · statistiques"]
-        MCU <-.->|"lien non bloquant, sans rôle de sécurité"| LNX
-    end
-    BTN["Bouton arrêt / réarmement"] --> DEC
-    MCU <-->|"CAN : alarmes 0x080 · commandes 0x100"| NB["Nœud B · Arduino UNO Q<br/>supervision"]
-```
+![Architecture matérielle et logicielle du prototype (Figure 1 du rapport)](modeles/architecture.png)
+
+*Figure 1 du rapport : architecture matérielle et logicielle du prototype.*
 
 ### Machine à états
 
-```mermaid
-stateDiagram-v2
-    state "ÉTAT SÛR" as ETAT_SUR
-    state "DÉGRADÉ" as DEGRADE
-    [*] --> INITIALISATION
-    INITIALISATION --> AUTOTEST
-    AUTOTEST --> NOMINAL : 2 s, ventilateur 100 %
-    NOMINAL --> AVERTISSEMENT : T ≥ 40 °C, pente ou porte ouverte > 30 s
-    AVERTISSEMENT --> NOMINAL : T < 37 °C pendant 5 s
-    NOMINAL --> DEGRADE : faute gérable
-    AVERTISSEMENT --> DEGRADE : faute capteur
-    DEGRADE --> NOMINAL : 5 s sans faute
-    NOMINAL --> ETAT_SUR : faute critique ou arrêt manuel
-    AVERTISSEMENT --> ETAT_SUR : T ≥ 55 °C confirmée ou arrêt manuel
-    DEGRADE --> ETAT_SUR : faute critique ou arrêt manuel
-    ETAT_SUR --> AUTOTEST : réarmement local seulement
-    NOMINAL --> MAINTENANCE : commande CAN validée
-    MAINTENANCE --> NOMINAL : commande CAN validée
-```
+![Machine à états du système (Figure 5 du rapport)](modeles/machine_etats.png)
+
+*Figure 5 du rapport : machine à états du système, avec la condition de chaque transition.*
 
 **Modes** : AUTOTEST → NOMINAL (ventilateur 0 %) → AVERTISSEMENT à 40 °C (50 %) → ÉTAT SÛR à 55 °C confirmé (100 % + isolement, réarmement local seulement). Une faute capteur, CAN ou de période mène au mode DÉGRADÉ (100 %). Voir [`modeles/machine_etats.md`](modeles/machine_etats.md).
 
@@ -111,8 +86,13 @@ stateDiagram-v2
 | [`can/noeud_B_projet/`](can/noeud_B_projet) | Programme Zephyr du second nœud (message de vie, commandes, réception) |
 | [`modeles/jalon4/`](modeles/jalon4) | Automates temporisés UPPAAL (`.xml`) et requêtes (`.q`) |
 | [`donnees_brutes/`](donnees_brutes) | Consoles RTT, dumps CSV, traces et photos d’oscilloscope |
-| [`presentation/`](presentation) | Présentation du 8 décembre et procédure du banc de démonstration |
-| [`rapport/`](rapport) | Rapport (version actuelle, en cours), jalons remis, figures |
+| [`presentation/`](presentation) | Présentation du 8 décembre (PDF et PowerPoint) |
+| [`rapport/`](rapport) | Rapport final (PDF), jalons remis, figures |
+| [`modeles/LISEZMOI.md`](modeles/LISEZMOI.md) | Diagrammes du rapport : architecture, machine à états, séquence, chronogramme, automate temporisé |
+| [`modeles/matrice_tracabilite.md`](modeles/matrice_tracabilite.md) | Matrice de traçabilité du rapport final |
+| [`modeles/machine_etats_transitions.md`](modeles/machine_etats_transitions.md) | Transitions T1 à T11 et leurs conditions |
+| [`tests/scenarios_et_criteres.md`](tests/scenarios_et_criteres.md) | Scénarios et critères d’acceptation |
+| [`tests/resultats/`](tests/resultats) | Statistiques et analyses des temps de réponse (CFG-0, CFG-1) |
 | [`tests/plan_essais.md`](tests/plan_essais.md) | Scénarios S1 à S6, critères, fautes injectées, démonstration |
 | [`tests/resultats_et03.md`](tests/resultats_et03.md) | Mesures de latence ET-03 |
 
