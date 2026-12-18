@@ -32,7 +32,7 @@ Version de référence : Jalon 2. Les statuts viennent du bilan du Jalon 4.
 | ES-01 | Capteur absent ou hors plage détecté avant la commande | Retrait du fil de l'entrée active | Mode DÉGRADÉ en ≤ 100 ms | Mesuré (J3, 64 cas) |
 | ES-02 | Faute gérable → DÉGRADÉ ; faute critique → ÉTAT SÛR | Scénarios S4 / S6 | Transitions correctes et journalisées | Mesuré partiellement |
 | ES-03 | Perte du CAN ou de Linux sans perte de la protection locale | Scénario S5 | Protection maintenue | Non démontré |
-| ES-04 | Watchdog : tâche critique bloquée → ÉTAT SÛR | Blocage contrôlé | ≤ 150 ms (IWDG 500 ms) | Non démontré (prévu) |
+| ES-04 | Watchdog : tâche critique bloquée → ÉTAT SÛR | Blocage contrôlé | ≤ 150 ms (IWDG 500 ms) | **Démontré** (S6, 5 déc. : 10 blocages → ÉTAT SÛR puis redémarrage par l’IWDG, `CAUSE_RESET,17` × 10) |
 | ES-05 / ES-06 | Commandes externes validées (type, plage, mode, séquence, fraîcheur) | Commandes invalides | Rejet + journal | Boucle interne seulement |
 | ES-07 | Priorité de l'alarme 0x080 sur le bus | Latence sous trafic | ≤ 2 ms | Non démontré |
 | ES-08 | Redémarrage propre (AUTOTEST → NOMINAL) | Redémarrages | Séquence journalisée | Mesuré (13 démarrages) |

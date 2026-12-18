@@ -17,7 +17,7 @@
 | **ET-03 latence ≤ 200 ms** | `et03_latence.xml` Q1–Q4 | `acquisition.c` ; `controle.c` ; `securite.c` | S1, S2, S5 | `donnees_brutes/et03_cfg*/` + `LATENCE_US` | **Mesuré : 0 / 60 dépassement (max 129,3 ms, CFG-0/1/2)** |
 | ES-01 capteur absent / hors plage | T6 | `controle.c` `n_invalide` | S4 | `FAUTE,5` + `MODE,516` ≤ 100 ms | Mesuré (J3, 64 cas) |
 | ES-02 réaction graduée | T6 / T8 | `controle.c` | S4, S6 | Journal | Mesuré partiel (J3) |
-| ES-04 watchdog | T8 (cause 3) | `watchdog.c` (150 ms, IWDG 500 ms) | S6 | `FAUTE,3` ; `CAUSE_RESET` | Non démontré |
+| ES-04 watchdog | T8 (cause 3) | `watchdog.c` (150 ms, IWDG 500 ms) | S6 | `CAUSE_RESET,17` × 10 ([`console_A_CFG0_2026-12-05.txt`](../donnees_brutes/console_A_CFG0_2026-12-05.txt)) | **Conforme** |
 | ES-07 priorité de 0x080 | — | `can_app.c` | S5 | Latence 0x080 sous trafic | Non démontré |
 | ES-08 redémarrage | T1 → T2 | `main.c` | S1 | 5 redémarrages | Mesuré (J3 : 13 démarrages) |
 | **ES-09 réarmement sûr** | `rearmement.xml` R1–R7 | `controle.c` (`relache_vu`, `bouton_arme`) | S6-b | `console_S6b_final.txt` | **Mesuré : 17 réarmements, 0 arrêt parasite** |
