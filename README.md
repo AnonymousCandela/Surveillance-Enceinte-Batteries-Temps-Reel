@@ -15,14 +15,6 @@ Formal verification: 15 safety/liveness queries on UPPAAL timed automata, checke
 
 Team project (2 students), Real-Time Systems (GEN1483), Université du Québec en Outaouais, Fall 2026.
 
-## Équipe
-
-| Membre | Contributions principales |
-|--------|---------------------------|
-| **Léa Durrice Tahoc Wokam** ([@AnonymousCandela](https://github.com/AnonymousCandela)) | Domaine temps réel STM32U585 / Zephyr, modèle de tâches et ordonnançabilité, IPC, stratégie de mesure ET-03, automate temporisé et requêtes, plan d’essais, traçabilité |
-| **Armel Tigue Fopa** | Architecture MCU–Linux et broches, plan CAN, supervision Linux, correction du réarmement, interface de commande du ventilateur, scénarios de faute, procédure de démonstration |
-
-
 ## Résultats
 
 | Ce qui est vérifié | Résultat | Conditions |
