@@ -1,42 +1,42 @@
 # Cahier des charges (Annexe A) – version consolidée
 
 Exigences de la variante 1 (enceinte de batteries / armoire électronique simulée).
-Version de référence : Jalon 2. Les statuts viennent du bilan du Jalon 4.
+Version de référence : Jalon 2. Les statuts suivent le verdict du rapport final (annexe E, Table 21).
 
 ## Exigences fonctionnelles (EF)
 
-| ID | Exigence | Méthode de vérification | Critère d'acceptation | Statut (J4) |
+| ID | Exigence | Méthode de vérification | Critère d'acceptation | Statut (rapport final) |
 |----|----------|-------------------------|-----------------------|-------------|
-| EF-01 | Acquérir la température (A0, toutes les 50 ms) et l'état de la porte (D2) | Inspection + test capteur | Lecture valide à chaque période (N = 50) | Non démontré (contact de porte simulé) |
-| EF-02 | Valider chaque mesure : plage −20 à 100 °C, saut ≤ 5 °C | Injection de valeurs hors plage | 100 % des valeurs hors plage rejetées et signalées | Mesuré partiellement |
-| EF-03 | Commander le ventilateur (0 / 50 / 100 %) et la DEL d'état | Test fonctionnel mesuré | Rapport cyclique conforme au mode | **Validé** (PWM 50 Hz) |
-| EF-04 | Gérer les modes Initialisation, Autotest, Nominal, Avertissement, Dégradé, État sûr, Maintenance | Revue de la machine à états + tests | Chaque transition couverte par ≥ 1 scénario | Validé pour les transitions observées (T10–T11 prévues) |
-| EF-05 | Journaliser les événements horodatés | Journal console | Fichiers `console_*.txt` | Mesuré |
-| EF-06 | Émettre l'état (0x180) et les mesures (0x200) toutes les 100 ms | Trace du second nœud CAN | 100 ± 5 ms | Bus réel en service (déc.) ; période à chiffrer |
-| EF-07 | Recevoir et valider les commandes CAN (0x100) | Commandes invalides injectées | 100 % des invalides rejetées | Bus réel (déc.) : `COMMANDE_OK` et `COMMANDE_REJETEE` observés ; bilan à compléter |
-| EF-08 | Fonctionner sans Linux ni CAN | Scénario S5 | Protection inchangée | Non démontré |
+| EF-01 | Acquérir la température (A0, toutes les 50 ms) et l'état de la porte (D2) | Inspection + test capteur | Lecture valide à chaque période (N = 50) | **Conforme** |
+| EF-02 | Valider chaque mesure : plage −20 à 100 °C, saut ≤ 5 °C | Injection de valeurs hors plage | 100 % des valeurs hors plage rejetées et signalées | **Conforme** |
+| EF-03 | Commander le ventilateur (0 / 50 / 100 %) et la DEL d'état | Test fonctionnel mesuré | Rapport cyclique conforme au mode | **Conforme** (PWM 50 Hz, D6) |
+| EF-04 | Gérer les modes Initialisation, Autotest, Nominal, Avertissement, Dégradé, État sûr, Maintenance | Revue de la machine à états + tests | Chaque transition couverte par ≥ 1 scénario | **Conforme** (T1 à T11, codes `MODE`) |
+| EF-05 | Journaliser les événements horodatés | Journal console | Fichiers `console_*.txt` | **Conforme** |
+| EF-06 | Émettre l'état (0x180) et les mesures (0x200) toutes les 100 ms | Trace du second nœud CAN | 100 ± 5 ms | **Conforme** (console du nœud B) |
+| EF-07 | Recevoir et valider les commandes CAN (0x100) | Commandes invalides injectées | 100 % des invalides rejetées | **Conforme** (`COMMANDE_OK`) |
+| EF-08 | Fonctionner sans Linux ni CAN | Scénario S5 | Protection inchangée | **Conforme** (`LINUX,0` / `LINUX,1`) |
 
 ## Exigences temporelles (ET)
 
-| ID | Exigence | Méthode | Critère | Statut (J4) |
+| ID | Exigence | Méthode | Critère | Statut (rapport final) |
 |----|----------|---------|---------|-------------|
-| ET-01 / ET-04 | Acquisition toutes les 50 ms | Marqueur GPIO à l'oscilloscope (N = 50) | Moyenne 50 ± 0,5 ms, gigue ≤ 2 ms | **Validé** (déc.) : 50,03 ms, gigue ≤ 0,07 ms en CFG-0/1/2 |
-| ET-02 / ET-06 | Aucune échéance manquée | Mesures `dump` (CFG-0 / CFG-1) | R ≤ D | Mesuré (J3) : 0 dépassement |
-| **ET-03** | **Latence détection → ventilateur 100 % ≤ 200 ms** | Oscilloscope A1 → D6, N = 20 par configuration | max(L) ≤ 200 ms | **Validé en CFG-0, CFG-1 et CFG-2** (déc.) : max 129,3 / 124,6 / 101,2 ms, 0 dépassement |
-| ET-05 | Période des trames CAN 0x180 / 0x200 | Trace CAN | 100 ± 5 ms | Non démontré |
+| ET-01 / ET-04 | Acquisition toutes les 50 ms | Marqueur GPIO à l'oscilloscope (N = 50) | Moyenne 50 ± 0,5 ms, gigue ≤ 2 ms | **Conforme** : 50,03 ms, gigue ≤ 0,07 ms (CFG-0/1/2) |
+| ET-02 / ET-06 | Aucune échéance manquée | Mesures `dump` (CFG-0 / CFG-1) | R ≤ D | **Conforme** : 0 dépassement ; ET-06 partiel (compteur d’échéances jamais déclenché) |
+| **ET-03** | **Latence détection → ventilateur 100 % ≤ 200 ms** | Oscilloscope A1 → D6, N = 20 par configuration | max(L) ≤ 200 ms | **Conforme** : max 129,3 / 124,6 / 101,2 ms, 0 / 60 dépassement |
+| ET-05 | Période des trames CAN 0x180 / 0x200 | Trace CAN | 100 ± 5 ms | **Conforme** (console du nœud B) |
 
 ## Exigences de sûreté (ES)
 
-| ID | Exigence | Méthode | Critère | Statut (J4) |
+| ID | Exigence | Méthode | Critère | Statut (rapport final) |
 |----|----------|---------|---------|-------------|
-| ES-01 | Capteur absent ou hors plage détecté avant la commande | Retrait du fil de l'entrée active | Mode DÉGRADÉ en ≤ 100 ms | Mesuré (J3, 64 cas) |
-| ES-02 | Faute gérable → DÉGRADÉ ; faute critique → ÉTAT SÛR | Scénarios S4 / S6 | Transitions correctes et journalisées | Mesuré partiellement |
-| ES-03 | Perte du CAN ou de Linux sans perte de la protection locale | Scénario S5 | Protection maintenue | Non démontré |
-| ES-04 | Watchdog : tâche critique bloquée → ÉTAT SÛR | Blocage contrôlé | ≤ 150 ms (IWDG 500 ms) | **Démontré** (S6, 5 déc. : 10 blocages → ÉTAT SÛR puis redémarrage par l’IWDG, `CAUSE_RESET,17` × 10) |
-| ES-05 / ES-06 | Commandes externes validées (type, plage, mode, séquence, fraîcheur) | Commandes invalides | Rejet + journal | Boucle interne seulement |
-| ES-07 | Priorité de l'alarme 0x080 sur le bus | Latence sous trafic | ≤ 2 ms | Non démontré |
-| ES-08 | Redémarrage propre (AUTOTEST → NOMINAL) | Redémarrages | Séquence journalisée | Mesuré (13 démarrages) |
-| ES-09 | Réarmement sûr (nouvel appui après relâchement) | S6-b | 0 arrêt parasite | **Validé** (17 réarmements) |
+| ES-01 | Capteur absent ou hors plage détecté avant la commande | Retrait du fil de l'entrée active | Mode DÉGRADÉ en ≤ 100 ms | **Conforme** (`FAUTE,5`) |
+| ES-02 | Faute gérable → DÉGRADÉ ; faute critique → ÉTAT SÛR | Scénarios S4 / S6 | Transitions correctes et journalisées | **Conforme** (codes `MODE`) |
+| ES-03 | Perte du CAN ou de Linux sans perte de la protection locale | Scénario S5 | Protection maintenue | **Conforme** (`MODE,1029`, `LINUX,0`) |
+| ES-04 | Watchdog : tâche critique bloquée → ÉTAT SÛR | Blocage contrôlé | ≤ 150 ms (IWDG 500 ms) | **Conforme** (S6, 5 déc. : 10 blocages → ÉTAT SÛR puis redémarrage par l’IWDG, `CAUSE_RESET,17` × 10) |
+| ES-05 / ES-06 | Commandes externes validées (type, plage, mode, séquence, fraîcheur) | Commandes invalides | Rejet + journal | **Partiel** : rejet d’une commande périmée (code 5) non provoqué ; codes 1 à 4 et 6 observés |
+| ES-07 | Priorité de l'alarme 0x080 sur le bus | Latence sous trafic | ≤ 2 ms | **Partiel** : 26 alarmes reçues sous trafic, latence sur le bus non chiffrée |
+| ES-08 | Redémarrage propre (AUTOTEST → NOMINAL) | Redémarrages | Séquence journalisée | **Conforme** (`CAUSE_RESET`) |
+| ES-09 | Réarmement sûr (nouvel appui après relâchement) | S6-b | 0 arrêt parasite | **Conforme** (17 réarmements, 0 arrêt parasite) |
 
 ## Seuils retenus
 
